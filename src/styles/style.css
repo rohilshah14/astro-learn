@@ -103,10 +103,10 @@
 }
 
 .what-we-do-inner {
-	max-width: 1100px;
+	max-width: 1400px;
 	margin: 0 auto;
 	display: grid;
-	grid-template-columns: 160px 280px 1fr;
+	grid-template-columns: 0.5fr 1fr 2fr;
 	align-items: start;
 	gap: 32px;
 }
@@ -121,7 +121,7 @@
 }
 
 .what-we-do-content {
-	max-width: 560px;
+	max-width: 100%;
 }
 
 
@@ -400,14 +400,11 @@
 	background-color: var(--color-text-primary);
 	border-radius: 2px;
 }
-
 .header-logo-img {
 	height: 100%;
 	width: 100%;
 	display: block;
 }
-
-
 .header-nav-item.is-open .header-nav-trigger {
 	background-color: #f3f4f6;
 }

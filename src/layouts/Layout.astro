@@ -1,5 +1,6 @@
 ---
 import 'bootstrap/dist/css/bootstrap.min.css';
+import '../styles/aos.css';
 import '../styles/global.css';
 import '../styles/style.css';
 import '../styles/media.css';
@@ -23,6 +24,10 @@ import '../styles/media.css';
 	</head>
 	<body>
 		<slot />
+		<script is:inline src="/aos.js"></script>
+		<script is:inline>
+			AOS.init({ once: true });
+		</script>
 		<script>
 			import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 		</script>
