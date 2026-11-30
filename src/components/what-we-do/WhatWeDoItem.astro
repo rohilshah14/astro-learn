@@ -1,0 +1,23 @@
+---
+interface Props {
+	number: string;
+	title: string;
+	description: string;
+	ctaText: string;
+	ctaHref: string;
+	variant: 'gray' | 'white';
+}
+
+const { number, title, description, ctaText, ctaHref, variant } = Astro.props;
+---
+
+<div class:list={['what-we-do-row', `what-we-do-row--${variant}`]}>
+	<div class="what-we-do-inner">
+		<div class="what-we-do-number" aria-hidden="true">{number}</div>
+		<h3 class="what-we-do-item-title">{title}</h3>
+		<div class="what-we-do-content">
+			<p class="what-we-do-description">{description}</p>
+			<a href={ctaHref} class="what-we-do-btn">{ctaText}</a>
+		</div>
+	</div>
+</div>

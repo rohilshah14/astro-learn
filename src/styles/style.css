@@ -1,10 +1,10 @@
-.faq-section {
+.faq-wrap {
 	width: 100%;
 	padding: 64px 24px 80px;
 	background-color: var(--color-bg);
 }
 
-.faq-container {
+.faq-wrap .faq  {
 	max-width: 820px;
 	margin: 0 auto;
 }
@@ -14,23 +14,7 @@
 	margin-bottom: 36px;
 }
 
-.faq-title {
-	margin: 0 0 14px;
-	font-size: 2.375rem;
-	font-weight: 700;
-	line-height: 1.2;
-	letter-spacing: -0.02em;
-	color: var(--color-text-primary);
-}
 
-.faq-subtitle {
-	margin: 0 auto;
-	max-width: 500px;
-	font-size: 0.9375rem;
-	font-weight: 400;
-	line-height: 1.55;
-	color: var(--color-text-secondary);
-}
 
 /* Bootstrap Accordion Overrides */
 .faq-accordion {
@@ -106,4 +90,104 @@
 	font-weight: 400;
 	line-height: 1.62;
 	color: var(--color-text-secondary);
+}
+
+/* What We Do Section */
+.what-we-do-section {
+	width: 100%;
+	padding-top: 48px;
+	background-color: var(--color-bg);
+}
+
+.what-we-do-header {
+	text-align: center;
+	padding: 0 24px 40px;
+}
+
+.what-we-do-title {
+	margin: 0 0 12px;
+	font-size: 2.375rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: var(--color-text-primary);
+}
+
+.what-we-do-subtitle {
+	margin: 0 auto;
+	max-width: 680px;
+	font-size: 0.9375rem;
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--color-text-secondary);
+}
+
+.what-we-do-row {
+	width: 100%;
+	padding: 56px 24px;
+}
+
+.what-we-do-row--gray {
+	background-color: #f4f4f5;
+}
+
+.what-we-do-row--white {
+	background-color: #ffffff;
+}
+
+.what-we-do-inner {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 160px 280px 1fr;
+	align-items: start;
+	gap: 32px;
+}
+
+.what-we-do-number {
+	font-size: 4.5rem;
+	font-weight: 700;
+	line-height: 0.95;
+	color: #cfd4da;
+	letter-spacing: -0.03em;
+	user-select: none;
+}
+
+.what-we-do-item-title {
+	margin: 6px 0 0;
+	font-size: 1.625rem;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--color-text-primary);
+}
+
+.what-we-do-content {
+	max-width: 560px;
+}
+
+.what-we-do-description {
+	margin: 0 0 24px;
+	font-size: 0.9375rem;
+	font-weight: 400;
+	line-height: 1.65;
+	color: var(--color-text-secondary);
+}
+
+.what-we-do-btn {
+	display: inline-block;
+	padding: 10px 22px;
+	background-color: #014f4e;
+	color: #ffffff;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.4;
+	text-decoration: none;
+	border-radius: 8px;
+	transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.what-we-do-btn:hover,
+.what-we-do-btn:focus-visible {
+	background-color: #013c3b;
+	color: #ffffff;
 }
