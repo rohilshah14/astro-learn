@@ -5,7 +5,7 @@ import { whatWeDoHeader, whatWeDoItems } from '../../data/whatWeDo';
 
 <section class="what-we-do-section">
 	<div class="container">
-		<div class="what-we-do">
+		<div class="what-we-do" data-aos="fade-up">
 			<div class="content">
 		<h2 class="h2">{whatWeDoHeader.title}</h2>
 		<p>{whatWeDoHeader.subtitle}</p>
@@ -15,7 +15,7 @@ import { whatWeDoHeader, whatWeDoItems } from '../../data/whatWeDo';
 		</div>
 	</div>
 
-	<div class="what-we-do-list">
+	<div class="what-we-do-list" data-aos="fade-up">
 		{
 			whatWeDoItems.map((item) => (
 				<WhatWeDoItem
