@@ -14,10 +14,13 @@ const { number, title, description, ctaText, ctaHref, variant } = Astro.props;
 <div class:list={['what-we-do-row', `what-we-do-row--${variant}`]}>
 	<div class="what-we-do-inner">
 		<div class="what-we-do-number" aria-hidden="true">{number}</div>
-		<h3 class="what-we-do-item-title">{title}</h3>
+		<h3 class="h3">{title}</h3>
 		<div class="what-we-do-content">
-			<p class="what-we-do-description">{description}</p>
-			<a href={ctaHref} class="what-we-do-btn">{ctaText}</a>
+			<p>{description}</p>
+			<div class="cta">
+<a href={ctaHref} class="btn">{ctaText}</a>
+			</div>
+			
 		</div>
 	</div>
 </div>

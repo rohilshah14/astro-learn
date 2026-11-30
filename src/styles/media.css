@@ -1,17 +1,17 @@
 @media (max-width: 768px) {
-	.faq-wrap {
-		padding: 48px 16px 64px;
-	}
+	.section {
+    padding: 40px 0;
+} 
 
-	.faq-header {
+	.content {
 		margin-bottom: 28px;
 	}
 
-	.faq-title {
+	.h2, h2{
 		font-size: 1.75rem;
 	}
 
-	.faq-subtitle {
+	p {
 		font-size: 0.875rem;
 	}
 
@@ -47,7 +47,7 @@
 }
 
 @media (max-width: 768px) {
-	.what-we-do-section {
+	.what-we-do-wrap {
 		padding-top: 32px;
 	}
 
@@ -81,8 +81,4 @@
 		font-size: 1.375rem;
 	}
 
-	.what-we-do-description {
-		font-size: 0.875rem;
-		margin-bottom: 20px;
-	}
 }

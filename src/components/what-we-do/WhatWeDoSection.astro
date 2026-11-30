@@ -3,10 +3,12 @@ import WhatWeDoItem from './WhatWeDoItem.astro';
 import { whatWeDoHeader, whatWeDoItems } from '../../data/whatWeDo';
 ---
 
-<section class="what-we-do-section" aria-labelledby="what-we-do-title">
-	<div class="what-we-do-header">
-		<h2 id="what-we-do-title" class="what-we-do-title">{whatWeDoHeader.title}</h2>
-		<p class="what-we-do-subtitle">{whatWeDoHeader.subtitle}</p>
+<section class="what-we-do-section">
+	<div class="container">
+		<div class="what-we-do">
+			<div class="content">
+		<h2 class="h2">{whatWeDoHeader.title}</h2>
+		<p>{whatWeDoHeader.subtitle}</p>
 	</div>
 
 	<div class="what-we-do-list">
@@ -22,5 +24,7 @@ import { whatWeDoHeader, whatWeDoItems } from '../../data/whatWeDo';
 				/>
 			))
 		}
+	</div>
+		</div>
 	</div>
 </section>
