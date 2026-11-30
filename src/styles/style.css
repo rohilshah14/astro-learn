@@ -402,8 +402,8 @@
 }
 
 .header-logo-img {
-	height: 40px;
-	width: auto;
+	height: 100%;
+	width: 100%;
 	display: block;
 }
 
@@ -675,14 +675,13 @@
 /* Home Banner Section */
 .home-banner-section {
 	background-color: var(--color-bg);
-	padding: 64px 0 80px;
 	overflow: hidden;
 }
 
 .home-banner-wrapper {
 	display: grid;
 	grid-template-columns: 1fr 1.15fr;
-	gap: 48px;
+	gap: 12px;
 	align-items: center;
 	position: relative;
 	z-index: 11;
@@ -731,47 +730,12 @@
 	max-width: 520px;
 }
 
-.home-banner-content .btn-group {
+.home-banner-content .cta-wrap {
 	display: flex;
 	align-items: center;
 	gap: 14px;
 	flex-wrap: wrap;
 	margin-bottom: 36px;
-}
-
-.home-banner-content .btn-dark {
-	background-color: #000000;
-	color: #ffffff;
-	border: 1px solid #000000;
-	border-radius: 8px;
-	padding: 12px 22px;
-	font-size: 14px;
-	font-weight: 500;
-	text-decoration: none;
-	transition: var(--transition);
-}
-
-.home-banner-content .btn-dark:hover {
-	background-color: #1f2937;
-	border-color: #1f2937;
-	color: #ffffff;
-}
-
-.home-banner-content .btn-outline-dark {
-	background-color: #ffffff;
-	color: var(--color-text-primary);
-	border: 1px solid var(--color-text-primary);
-	border-radius: 8px;
-	padding: 12px 22px;
-	font-size: 14px;
-	font-weight: 500;
-	text-decoration: none;
-	transition: var(--transition);
-}
-
-.home-banner-content .btn-outline-dark:hover {
-	background-color: var(--color-text-primary);
-	color: #ffffff;
 }
 
 .banner-stats-list {
