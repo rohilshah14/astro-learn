@@ -127,3 +127,17 @@
 		font-size: 32px;
 	}
 }
+
+@media (max-width: 768px) {
+	.vibe-coding-content .h2 {
+		font-size: 28px;
+	}
+
+	.vibe-coding-actions {
+		flex-direction: column;
+	}
+
+	.vibe-coding-btn {
+		width: 100%;
+	}
+}
