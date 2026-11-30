@@ -7,7 +7,7 @@ import { headerData } from '../../data/header';
 	<div class="container">
 		<div class="header-inner">
 			<a href={headerData.logoHref} class="header-logo" aria-label={headerData.logoText}>
-				<img src={blackLogo.src} alt={headerData.logoText} class="header-logo-img" />
+				<img src={blackLogo.src} alt={headerData.logoText} class="header-logo-img"  width="260" height="60" />
 			</a>
 
 			<nav class="header-nav" aria-label="Main navigation">
@@ -116,15 +116,60 @@ import { headerData } from '../../data/header';
 		<ul class="header-mobile-list">
 			{
 				headerData.navItems.map((item) => (
-					<li class="header-mobile-item">
-						<a href={item.href} class="header-mobile-link">
-							<span>{item.label}</span>
-							{item.hasDropdown && (
+					<li class:list={['header-mobile-item', { 'has-dropdown': item.hasDropdown }]}>
+						{item.hasDropdown ? (
+							<button type="button" class="header-mobile-link header-mobile-trigger" aria-expanded="false">
+								<span>{item.label}</span>
 								<svg class="header-chevron" width="14" height="14" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 									<path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 								</svg>
-							)}
-						</a>
+							</button>
+						) : (
+							<a href={item.href} class="header-mobile-link">
+								<span>{item.label}</span>
+							</a>
+						)}
+
+						{item.hasDropdown && item.dropdown && (
+							<div class="header-mobile-submenu">
+								<div class="header-mobile-submenu-inner">
+									<div class="header-mega-title">{item.dropdown.heading}</div>
+									<p class="header-mega-subtitle">{item.dropdown.subheading}</p>
+									<div class="header-mega-cards">
+										{
+											item.dropdown.cards.map((card) => (
+												<a href={card.href} class="header-mega-card">
+													<div class="header-mega-card-title">{card.title}</div>
+													<p class="header-mega-card-desc">{card.description}</p>
+												</a>
+											))
+										}
+									</div>
+
+									<div class="header-mobile-brands">
+										<div class="header-mega-title">{item.dropdown.brandsHeading}</div>
+										<p class="header-mega-subtitle">{item.dropdown.brandsSubheading}</p>
+										<div class="header-mega-brands">
+											{
+												item.dropdown.brands.map((brand) => (
+													<a href={brand.href} class="header-mega-brand-item">
+														<span class="header-mega-brand-left">
+															<span class="header-mega-brand-badge" style={`background-color: ${brand.badgeColor};`}>
+																{brand.badgeText}
+															</span>
+															<span class="header-mega-brand-name">{brand.name}</span>
+														</span>
+														<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+															<path d="M4 10L10 4M10 4H5M10 4V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+														</svg>
+													</a>
+												))
+											}
+										</div>
+									</div>
+								</div>
+							</div>
+						)}
 					</li>
 				))
 			}
@@ -193,4 +238,14 @@ import { headerData } from '../../data/header';
 
 	menuToggle?.addEventListener('click', () => setMobileMenu(true));
 	mobileClose?.addEventListener('click', () => setMobileMenu(false));
+
+	const mobileTriggers = document.querySelectorAll('.header-mobile-trigger');
+	mobileTriggers.forEach((trigger) => {
+		trigger.addEventListener('click', () => {
+			const parent = trigger.closest('.header-mobile-item');
+			if (!parent) return;
+			const isOpen = parent.classList.toggle('is-open');
+			trigger.setAttribute('aria-expanded', String(isOpen));
+		});
+	});
 </script>
