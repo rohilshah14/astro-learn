@@ -175,3 +175,32 @@
 		display: none;
 	}
 }
+
+@media (max-width: 991px) {
+	.home-banner-wrapper {
+		grid-template-columns: 1fr;
+		gap: 40px;
+	}
+
+	.home-banner-content .h1 {
+		font-size: 36px;
+	}
+}
+
+@media (max-width: 768px) {
+	.home-banner-section {
+		padding: 40px 0 56px;
+	}
+
+	.home-banner-content .h1 {
+		font-size: 30px;
+	}
+
+	.banner-stats-list {
+		gap: 16px;
+	}
+
+	.banner-stats-list-item {
+		padding-right: 16px;
+	}
+}
