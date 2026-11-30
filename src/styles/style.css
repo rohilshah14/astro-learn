@@ -85,6 +85,8 @@
 .what-we-do-row {
 	width: 100%;
 	padding: 56px 20px;
+	position: sticky;
+	top: 98px;
 }
 
 .what-we-do-content {
@@ -97,7 +99,7 @@
 }
 
 .what-we-do-row--white {
-	background-color: #ffffff;
+	background-color: var(--color-bg);
 }
 
 .what-we-do-inner {
@@ -136,18 +138,27 @@
 	align-items: start;
 }
 
-.ai-approach-cards {
+.ai-approach-grid ul {
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
+	text-align: left;
 }
-.ai-approach-cards .content, .ai-approach-left .content {
+.ai-approach-grid ul li.content, .ai-approach-left .content {
 	text-align: left;
 	gap: 20px;
+		position: sticky;
+	top: 98px;
 }
-.ai-approach-cards .content {
+.ai-approach-left {
+	position: sticky;
+	top: 98px;
+}
+.ai-approach-grid ul li.content {
 	padding: 30px;
 	box-shadow: var(--box-shadow);
 	margin: 0;
+	background-color: var(--color-bg);
+	text-align: left;
 	border-radius: var(--radius-card);
 }
