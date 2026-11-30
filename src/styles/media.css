@@ -1,18 +1,18 @@
 @media (max-width: 768px) {
-	.faq-section {
-		padding: 48px 16px 64px;
-	}
+	section {
+    padding: 40px 0;
+} 
 
-	.faq-header {
+	.content {
 		margin-bottom: 28px;
 	}
 
-	.faq-title {
-		font-size: 1.75rem;
+	.h2, h2{
+		font-size: 28px;
 	}
 
-	.faq-subtitle {
-		font-size: 0.875rem;
+	p {
+		font-size: 14px;
 	}
 
 	.faq-accordion {
@@ -23,10 +23,62 @@
 	}
 
 	.faq-accordion .accordion-button {
-		font-size: 0.9375rem;
+		font-size: 15px;
 	}
 
 	.faq-accordion .accordion-body {
-		font-size: 0.875rem;
+		font-size: 14px;
 	}
+}
+
+@media (max-width: 992px) {
+	.what-we-do-inner {
+		grid-template-columns: 110px 220px 1fr;
+		gap: 24px;
+	}
+
+	.what-we-do-number {
+		font-size: 56px;
+	}
+
+	.what-we-do-item-title {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 768px) {
+	.what-we-do-wrap {
+		padding-top: 32px;
+	}
+
+	.what-we-do-header {
+		padding: 0 16px 28px;
+	}
+
+	.what-we-do-title {
+		font-size: 28px;
+	}
+
+	.what-we-do-subtitle {
+		font-size: 14px;
+	}
+
+	.what-we-do-row {
+		padding: 40px 20px;
+	}
+
+	.what-we-do-inner {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.what-we-do-number {
+		font-size: 48px;
+	}
+
+	.what-we-do-item-title {
+		margin-top: 0;
+		font-size: 22px;
+	}
+
 }

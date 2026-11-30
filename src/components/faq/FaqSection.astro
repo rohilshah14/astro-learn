@@ -5,12 +5,13 @@ import { faqHeader, faqItems } from '../../data/faq';
 const accordionId = 'faqAccordion';
 ---
 
-<section class="faq-section" aria-labelledby="faq-section-title">
-	<div class="faq-container">
-		<header class="faq-header">
-			<h2 id="faq-section-title" class="faq-title">{faqHeader.title}</h2>
-			<p class="faq-subtitle">{faqHeader.subtitle}</p>
-		</header>
+<section class="faq-wrap" aria-labelledby="faq-wrap-title">
+	<div class="container">
+		<div class="faq">
+			<div class="content">
+			<h2 class="h2">{faqHeader.title}</h2>
+			<p>{faqHeader.subtitle}</p>
+			</div>
 
 		<div class="accordion faq-accordion" id={accordionId}>
 			{
@@ -25,5 +26,7 @@ const accordionId = 'faqAccordion';
 				))
 			}
 		</div>
+		</div>
+		
 	</div>
 </section>

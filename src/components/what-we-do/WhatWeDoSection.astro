@@ -1,0 +1,32 @@
+---
+import WhatWeDoItem from './WhatWeDoItem.astro';
+import { whatWeDoHeader, whatWeDoItems } from '../../data/whatWeDo';
+---
+
+<section class="what-we-do-section">
+	<div class="container">
+		<div class="what-we-do">
+			<div class="content">
+		<h2 class="h2">{whatWeDoHeader.title}</h2>
+		<p>{whatWeDoHeader.subtitle}</p>
+	</div>
+
+	
+		</div>
+	</div>
+
+	<div class="what-we-do-list">
+		{
+			whatWeDoItems.map((item) => (
+				<WhatWeDoItem
+					number={item.number}
+					title={item.title}
+					description={item.description}
+					ctaText={item.ctaText}
+					ctaHref={item.ctaHref}
+					variant={item.variant}
+				/>
+			))
+		}
+	</div>
+</section>
