@@ -1,0 +1,27 @@
+---
+import { vibeCodingData } from '../../data/vibeCoding';
+---
+
+<section class="vibe-coding-section">
+	<div class="container">
+		<div class="vibe-coding-content">
+			<div class="content">
+				<div class="vibe-coding-eyebrow">{vibeCodingData.eyebrow}</div>
+			<h2 class="h2">{vibeCodingData.title}</h2>
+			{
+				vibeCodingData.paragraphs.map((text) => (
+					<p>{text}</p>
+				))
+			}
+			</div>
+			<div class="cta-wrap">
+				<a href={vibeCodingData.primaryCta.href} class="btn">
+					{vibeCodingData.primaryCta.text}
+				</a>
+				<a href={vibeCodingData.secondaryCta.href} class="btn btn-transparent">
+					{vibeCodingData.secondaryCta.text}
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
