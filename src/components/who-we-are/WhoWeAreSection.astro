@@ -1,0 +1,37 @@
+---
+import WhoWeAreItem from './WhoWeAreItem.astro';
+import { whoWeAreHeader, whoWeAreStats } from '../../data/whoWeAre';
+---
+
+<section class="who-we-are-section">
+	<div class="container">
+		<div class="who-we-are">
+			<div class="who-we-are-left">
+				<div class="content">
+					<h2 class="h2">{whoWeAreHeader.title}</h2>
+					{
+						whoWeAreHeader.paragraphs.map((text) => (
+							<p>{text}</p>
+						))
+					}
+					<div class="cta">
+						<a href={whoWeAreHeader.ctaHref} class="btn btn-transparent">{whoWeAreHeader.ctaText}</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="who-we-are-right">
+				<ul>
+					{
+						whoWeAreStats.map((stat) => (
+							<WhoWeAreItem
+								value={stat.value}
+								label={stat.label}
+							/>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>

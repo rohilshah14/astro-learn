@@ -91,3 +91,39 @@
 }
 
 
+
+@media (max-width: 991px) {
+	.who-we-are {
+		grid-template-columns: 1fr;
+		gap: 40px;
+	}
+
+	.who-we-are-right {
+		border-left: none;
+		padding-left: 0;
+		border-top: 1px solid var(--color-border);
+		padding-top: 40px;
+	}
+}
+
+@media (max-width: 768px) {
+
+	.who-we-are ul li {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.who-we-are ul li:nth-child(even) {
+		margin-top: 0;
+	}
+
+	.who-we-are ul li {
+		padding: 24px 20px;
+	}
+.who-we-are ul li.content {
+	padding: 24px;
+}
+	.who-we-are-number {
+		font-size: 32px;
+	}
+}
