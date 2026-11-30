@@ -26,7 +26,12 @@ import '../styles/media.css';
 		<slot />
 		<script is:inline src="/aos.js"></script>
 		<script is:inline>
-			AOS.init({ once: true });
+			AOS.init({
+				duration: 800,
+				easing: 'ease-out-cubic',
+				offset: 80,
+				once: true,
+			});
 		</script>
 		<script>
 			import 'bootstrap/dist/js/bootstrap.bundle.min.js';
