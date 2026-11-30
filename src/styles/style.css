@@ -35,7 +35,7 @@
 }
 .faq-accordion .accordion-button {
 	font-family: var(--font-sans);
-	font-size: 0.96875rem;
+	font-size: 16px;
 	font-weight: 500;
 	line-height: 1.45;
 	color: var(--color-text-primary);
@@ -66,7 +66,7 @@
 }
 .faq-accordion .accordion-body {
 	padding-top: 0;
-	font-size: 0.90625rem;
+	font-size: 15px;
 	font-weight: 400;
 	line-height: 1.62;
 	color: var(--color-text-secondary);
@@ -84,7 +84,10 @@
 
 .what-we-do-row {
 	width: 100%;
-	padding: 56px 0;
+	padding: 56px 20px;
+}
+.what-we-do-row:last-child {
+	padding-bottom: 0;
 }
 .what-we-do-content {
 	display: flex;
@@ -109,7 +112,7 @@
 }
 
 .what-we-do-number {
-	font-size: 4.5rem;
+	font-size: 72px;
 	font-weight: 700;
 	line-height: 0.95;
 	color: #cfd4da;

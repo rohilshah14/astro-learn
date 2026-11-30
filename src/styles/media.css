@@ -8,11 +8,11 @@
 	}
 
 	.h2, h2{
-		font-size: 1.75rem;
+		font-size: 28px;
 	}
 
 	p {
-		font-size: 0.875rem;
+		font-size: 14px;
 	}
 
 	.faq-accordion {
@@ -23,11 +23,11 @@
 	}
 
 	.faq-accordion .accordion-button {
-		font-size: 0.9375rem;
+		font-size: 15px;
 	}
 
 	.faq-accordion .accordion-body {
-		font-size: 0.875rem;
+		font-size: 14px;
 	}
 }
 
@@ -38,11 +38,11 @@
 	}
 
 	.what-we-do-number {
-		font-size: 3.5rem;
+		font-size: 56px;
 	}
 
 	.what-we-do-item-title {
-		font-size: 1.375rem;
+		font-size: 22px;
 	}
 }
 
@@ -56,15 +56,15 @@
 	}
 
 	.what-we-do-title {
-		font-size: 1.75rem;
+		font-size: 28px;
 	}
 
 	.what-we-do-subtitle {
-		font-size: 0.875rem;
+		font-size: 14px;
 	}
 
 	.what-we-do-row {
-		padding: 40px 0;
+		padding: 40px 20px;
 	}
 
 	.what-we-do-inner {
@@ -73,12 +73,12 @@
 	}
 
 	.what-we-do-number {
-		font-size: 3rem;
+		font-size: 48px;
 	}
 
 	.what-we-do-item-title {
 		margin-top: 0;
-		font-size: 1.375rem;
+		font-size: 22px;
 	}
 
 }
