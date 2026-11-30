@@ -1,5 +1,5 @@
 @media (max-width: 768px) {
-	.section {
+	section {
     padding: 40px 0;
 } 
 
@@ -64,7 +64,7 @@
 	}
 
 	.what-we-do-row {
-		padding: 40px 16px;
+		padding: 40px 0;
 	}
 
 	.what-we-do-inner {

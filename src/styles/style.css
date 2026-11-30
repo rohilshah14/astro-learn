@@ -84,9 +84,13 @@
 
 .what-we-do-row {
 	width: 100%;
-	padding: 56px 24px;
+	padding: 56px 0;
 }
-
+.what-we-do-content {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
 .what-we-do-row--gray {
 	background-color: #f4f4f5;
 }
