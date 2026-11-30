@@ -123,3 +123,31 @@
 }
 
 
+
+/* AI Approach Section */
+.ai-approach-section {
+	background-color: var(--color-bg);
+}
+
+.ai-approach-grid {
+	display: grid;
+	grid-template-columns: 1fr 1.25fr;
+	gap: 80px;
+	align-items: start;
+}
+
+.ai-approach-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.ai-approach-cards .content, .ai-approach-left .content {
+	text-align: left;
+	gap: 20px;
+}
+.ai-approach-cards .content {
+	padding: 30px;
+	box-shadow: var(--box-shadow);
+	margin: 0;
+	border-radius: var(--radius-card);
+}

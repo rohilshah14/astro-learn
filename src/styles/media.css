@@ -82,3 +82,12 @@
 	}
 
 }
+
+@media (max-width: 991px) {
+	.ai-approach-grid {
+		grid-template-columns: 1fr;
+		gap: 40px;
+	}
+}
+
+

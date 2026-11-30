@@ -1,0 +1,31 @@
+---
+import AiApproachItem from './AiApproachItem.astro';
+import { aiApproachHeader, aiApproachItems } from '../../data/aiApproach';
+---
+
+<section class="ai-approach-section">
+	<div class="container">
+		<div class="ai-approach-grid">
+			<div class="ai-approach-left">
+				<div class="content">
+					<h2 class="h2">{aiApproachHeader.title}</h2>
+					<p>{aiApproachHeader.description}</p>
+					<div class="cta">
+						<a href={aiApproachHeader.ctaHref} class="btn btn-transparent">{aiApproachHeader.ctaText}</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="ai-approach-cards">
+				{
+					aiApproachItems.map((item) => (
+						<AiApproachItem
+							title={item.title}
+							description={item.description}
+						/>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
