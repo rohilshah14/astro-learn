@@ -1,0 +1,29 @@
+---
+import FaqItem from './FaqItem.astro';
+import { faqHeader, faqItems } from '../../data/faq';
+
+const accordionId = 'faqAccordion';
+---
+
+<section class="faq-section" aria-labelledby="faq-section-title">
+	<div class="faq-container">
+		<header class="faq-header">
+			<h2 id="faq-section-title" class="faq-title">{faqHeader.title}</h2>
+			<p class="faq-subtitle">{faqHeader.subtitle}</p>
+		</header>
+
+		<div class="accordion faq-accordion" id={accordionId}>
+			{
+				faqItems.map((item) => (
+					<FaqItem
+						id={item.id}
+						question={item.question}
+						answer={item.answer}
+						parentId={accordionId}
+						isOpen={Boolean(item.defaultOpen)}
+					/>
+				))
+			}
+		</div>
+	</div>
+</section>

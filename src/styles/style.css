@@ -1,0 +1,109 @@
+.faq-section {
+	width: 100%;
+	padding: 64px 24px 80px;
+	background-color: var(--color-bg);
+}
+
+.faq-container {
+	max-width: 820px;
+	margin: 0 auto;
+}
+
+.faq-header {
+	text-align: center;
+	margin-bottom: 36px;
+}
+
+.faq-title {
+	margin: 0 0 14px;
+	font-size: 2.375rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: var(--color-text-primary);
+}
+
+.faq-subtitle {
+	margin: 0 auto;
+	max-width: 500px;
+	font-size: 0.9375rem;
+	font-weight: 400;
+	line-height: 1.55;
+	color: var(--color-text-secondary);
+}
+
+/* Bootstrap Accordion Overrides */
+.faq-accordion {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	--bs-accordion-bg: var(--color-surface);
+	--bs-accordion-border-color: var(--color-border);
+	--bs-accordion-border-radius: var(--radius-card);
+	--bs-accordion-inner-border-radius: calc(var(--radius-card) - 1px);
+	--bs-accordion-btn-padding-x: 24px;
+	--bs-accordion-btn-padding-y: 18px;
+	--bs-accordion-btn-color: var(--color-text-primary);
+	--bs-accordion-btn-bg: var(--color-surface);
+	--bs-accordion-active-color: var(--color-text-primary);
+	--bs-accordion-active-bg: var(--color-surface);
+	--bs-accordion-btn-focus-box-shadow: none;
+	--bs-accordion-body-padding-x: 24px;
+	--bs-accordion-body-padding-y: 20px;
+}
+
+.faq-accordion .accordion-item {
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-card);
+	background-color: var(--color-surface);
+	overflow: hidden;
+	transition: border-color 0.2s ease;
+}
+
+.faq-accordion .accordion-item:hover {
+	border-color: var(--color-border-hover);
+}
+
+.faq-accordion .accordion-button {
+	font-family: var(--font-sans);
+	font-size: 0.96875rem;
+	font-weight: 500;
+	line-height: 1.45;
+	color: var(--color-text-primary);
+	background-color: var(--color-surface);
+	box-shadow: none;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+	color: var(--color-text-primary);
+	background-color: var(--color-surface);
+	box-shadow: none;
+	padding-bottom: 12px;
+}
+
+.faq-accordion .accordion-button:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: -2px;
+}
+
+/* Replace Bootstrap chevron with + / × icon */
+.faq-accordion .accordion-button::after {
+	width: 14px;
+	height: 14px;
+	background-size: 14px 14px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M7 1V13M1 7H13' stroke='%231a1a1a' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+	transition: transform var(--transition-accordion);
+}
+
+.faq-accordion .accordion-button:not(.collapsed)::after {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M7 1V13M1 7H13' stroke='%231a1a1a' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+	transform: rotate(45deg);
+}
+
+.faq-accordion .accordion-body {
+	padding-top: 0;
+	font-size: 0.90625rem;
+	font-weight: 400;
+	line-height: 1.62;
+	color: var(--color-text-secondary);
+}

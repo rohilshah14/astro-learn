@@ -1,0 +1,38 @@
+---
+interface Props {
+	id: string;
+	question: string;
+	answer: string;
+	parentId: string;
+	isOpen?: boolean;
+}
+
+const { id, question, answer, parentId, isOpen = false } = Astro.props;
+const headingId = `faq-heading-${id}`;
+const collapseId = `faq-collapse-${id}`;
+---
+
+<div class="accordion-item">
+	<h3 class="accordion-header" id={headingId}>
+		<button
+			class:list={['accordion-button', { collapsed: !isOpen }]}
+			type="button"
+			data-bs-toggle="collapse"
+			data-bs-target={`#${collapseId}`}
+			aria-expanded={isOpen ? 'true' : 'false'}
+			aria-controls={collapseId}
+		>
+			{question}
+		</button>
+	</h3>
+	<div
+		id={collapseId}
+		class:list={['accordion-collapse collapse', { show: isOpen }]}
+		aria-labelledby={headingId}
+		data-bs-parent={`#${parentId}`}
+	>
+		<div class="accordion-body">
+			{answer}
+		</div>
+	</div>
+</div>

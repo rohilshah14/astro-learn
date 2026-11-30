@@ -1,0 +1,32 @@
+@media (max-width: 768px) {
+	.faq-section {
+		padding: 48px 16px 64px;
+	}
+
+	.faq-header {
+		margin-bottom: 28px;
+	}
+
+	.faq-title {
+		font-size: 1.75rem;
+	}
+
+	.faq-subtitle {
+		font-size: 0.875rem;
+	}
+
+	.faq-accordion {
+		--bs-accordion-btn-padding-x: 18px;
+		--bs-accordion-btn-padding-y: 16px;
+		--bs-accordion-body-padding-x: 18px;
+		--bs-accordion-body-padding-y: 18px;
+	}
+
+	.faq-accordion .accordion-button {
+		font-size: 0.9375rem;
+	}
+
+	.faq-accordion .accordion-body {
+		font-size: 0.875rem;
+	}
+}
