@@ -1,0 +1,22 @@
+---
+import AwardsItem from './AwardsItem.astro';
+import { awardsHeader, awardsRowOne } from '../../data/awards';
+---
+
+<section class="awards-section">
+	<div class="container">
+		<div class="awards-header" data-aos="fade-up">
+			<div class="content">
+				<h2 class="h2">{awardsHeader.title}</h2>
+				<p>{awardsHeader.subtitle}</p>
+			</div>
+		</div>
+<div class="awards-row" data-aos="fade-up">
+				{
+					awardsRowOne.map((item) => (
+						<AwardsItem src={item.src} alt={item.alt} />
+					))
+				}
+			</div>
+	</div>
+</section>

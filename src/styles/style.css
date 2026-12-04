@@ -944,3 +944,31 @@
 	height: 36px;
 	background-color: var(--color-border);
 }
+.awards-row {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-items: center;
+	gap: 36px;
+	width: 100%;
+	max-width: 1040px;
+}
+
+.awards-item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px;
+}
+.awards-img {
+	max-width: 130px;
+	max-height: 110px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	transition: opacity 0.25s ease;
+}
+.awards-img.is-fading {
+	opacity: 0;
+}
