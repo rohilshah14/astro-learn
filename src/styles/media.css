@@ -14,7 +14,6 @@
 .ai-approach-grid ul {
 	padding: 0;
 }
-
 }
 @media (max-width: 1024px) {
 	.home-banner-text {
@@ -44,7 +43,9 @@
 
 }
 @media (max-width: 991px) {
-	
+	.contact-card {
+		grid-template-columns: 1fr;
+	}
 	.who-we-are ul {
 		padding: 0;
 	}
@@ -229,14 +230,21 @@
 		flex: 0 0 270px;
 		gap: 12px;
 	}
+.contact-section {
+		padding: 56px 0;
+	}
 
+	.contact-left,
+	.contact-right {
+		padding: 32px 24px;
+	}
+
+	.contact-form-row {
+		grid-template-columns: 1fr;
+	}
 	.industries-card-img {
 		height: 200px;
 	}
-}
-
-
-@media (max-width: 768px) {
 	.testimonials-section {
 		padding: 56px 0;
 	}
