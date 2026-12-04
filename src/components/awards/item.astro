@@ -1,0 +1,12 @@
+---
+interface Props {
+	src: string;
+	alt: string;
+}
+
+const { src, alt } = Astro.props;
+---
+
+<div class="awards-item">
+	<img src={src} alt={alt} class="awards-img" loading="lazy" />
+</div>

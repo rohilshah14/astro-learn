@@ -1,0 +1,17 @@
+---
+interface Props {
+	quote: string;
+	author: string;
+	avatar: string;
+}
+
+const { quote, author, avatar } = Astro.props;
+---
+
+<div class="testimonials-slide">
+	<div class="testimonials-avatar-wrap">
+		<img src={avatar} alt={author} class="testimonials-avatar" loading="lazy" />
+	</div>
+	<blockquote class="testimonials-quote">{quote}</blockquote>
+	<div class="testimonials-author">{author}</div>
+</div>

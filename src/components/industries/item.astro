@@ -1,0 +1,22 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	image: string;
+	ctaText: string;
+	ctaHref: string;
+}
+
+const { title, description, image, ctaText, ctaHref } = Astro.props;
+---
+
+<div class="industries-card">
+	<div class="industries-card-media">
+		<img src={image} alt={title} class="industries-card-img" loading="lazy" />
+	</div>
+	<h3 class="h3">{title}</h3>
+	<p>{description}</p>
+	<div class="cta">
+		<a href={ctaHref} class="btn">{ctaText}</a>
+	</div>
+</div>

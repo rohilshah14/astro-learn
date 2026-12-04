@@ -1,0 +1,142 @@
+---
+import { contactData } from '../../data/contact';
+---
+
+<section class="contact-section" id="contact-us">
+	<div class="container">
+		<div class="contact-card" data-aos="fade-up">
+			<div class="contact-left">
+				<h2 class="h2">{contactData.left.title}</h2>
+				<p class="contact-subtitle">{contactData.left.subtitle}</p>
+
+				<div class="contact-stats">
+					{
+						contactData.left.stats.map((stat) => (
+							<div class="contact-stat-item">
+								<div class="contact-stat-value">{stat.value}</div>
+								<div class="contact-stat-label">{stat.label}</div>
+							</div>
+						))
+					}
+				</div>
+
+				<div class="contact-next-steps">
+					<h3 class="contact-next-title">{contactData.left.nextStepsTitle}</h3>
+					<p class="contact-next-text">{contactData.left.nextStepsText}</p>
+				</div>
+			</div>
+
+			<div class="contact-right">
+				<h2 class="h2">{contactData.right.title}</h2>
+				<form class="contact-form" action="#" method="post">
+					<div class="contact-form-row">
+						<div class="contact-field">
+							<label for="contact-first-name">First Name *</label>
+							<input id="contact-first-name" name="firstName" type="text" placeholder="Enter your first name" required />
+						</div>
+						<div class="contact-field">
+							<label for="contact-last-name">Last Name *</label>
+							<input id="contact-last-name" name="lastName" type="text" placeholder="Enter your last name" required />
+						</div>
+					</div>
+
+					<div class="contact-form-row">
+						<div class="contact-field">
+							<label for="contact-email">Email *</label>
+							<input id="contact-email" name="email" type="email" placeholder="your@email.com" required />
+						</div>
+						<div class="contact-field">
+							<label for="contact-phone">Phone *</label>
+							<input id="contact-phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" required />
+						</div>
+					</div>
+
+					<div class="contact-form-row">
+						<div class="contact-field">
+							<label for="contact-company">Company Name</label>
+							<input id="contact-company" name="company" type="text" placeholder="Enter your organization" />
+						</div>
+						<div class="contact-field">
+							<label for="contact-referral">Where Did You Find Us?</label>
+							<select id="contact-referral" name="referral">
+								<option value="">Please Select</option>
+								{
+									contactData.right.referralOptions.map((opt) => (
+										<option value={opt}>{opt}</option>
+									))
+								}
+							</select>
+						</div>
+					</div>
+
+					<div class="contact-field">
+						<label for="contact-project">Tell Us About Your Project</label>
+						<textarea id="contact-project" name="project" rows="3" placeholder="Type your message here"></textarea>
+					</div>
+
+					<div class="contact-field">
+						<label for="contact-file">Drag and Drop or browse a file</label>
+						<label for="contact-file" class="contact-upload-box">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+								<path d="M12 16V8M12 8L9 11M12 8L15 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+								<path d="M20 16.5C21.1 15.8 21.8 14.5 21.8 13C21.8 10.8 20 9 17.8 9C17.4 6.2 15 4 12 4C8.7 4 6 6.7 6 10C4.3 10.4 3 11.9 3 13.8C3 15.8 4.6 17.5 6.7 17.5H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+							</svg>
+							<span class="contact-upload-title">Click to upload</span>
+							<span class="contact-upload-hint">PDF, DOC/DOCX, XLS/CSV, JPG/JPEG, PNG, GIF</span>
+							<input id="contact-file" name="file" type="file" class="contact-file-input" />
+						</label>
+					</div>
+
+					<button type="submit" class="btn contact-submit-btn">{contactData.right.submitText}</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const contactSection = document.querySelector('.contact-section');
+	const contactCounters = document.querySelectorAll('.contact-stat-value');
+
+	if (contactSection && contactCounters.length > 0) {
+		const animateCounter = (el: Element) => {
+			const raw = el.textContent?.trim() ?? '';
+			const match = raw.match(/^(\d+)(.*)$/);
+			if (!match) return;
+
+			const target = parseInt(match[1], 10);
+			const suffix = match[2] ?? '';
+			const duration = 1600;
+			const start = performance.now();
+
+			const step = (now: number) => {
+				const progress = Math.min((now - start) / duration, 1);
+				const eased = 1 - Math.pow(1 - progress, 3);
+				const current = Math.floor(eased * target);
+				el.textContent = `${current}${suffix}`;
+
+				if (progress < 1) {
+					requestAnimationFrame(step);
+				} else {
+					el.textContent = `${target}${suffix}`;
+				}
+			};
+
+			requestAnimationFrame(step);
+		};
+
+		const observer = new IntersectionObserver(
+			(entries, obs) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						contactCounters.forEach(animateCounter);
+						obs.disconnect();
+					}
+				});
+			},
+			{ threshold: 0.2 }
+		);
+
+		observer.observe(contactSection);
+	}
+</script>

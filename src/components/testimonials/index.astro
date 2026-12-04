@@ -1,0 +1,72 @@
+---
+import TestimonialsItem from './item.astro';
+import { testimonialsHeader, testimonialsItems, reviewBadges } from '../../data/testimonials';
+---
+
+<section class="testimonials-section">
+	<div class="container">
+		<div class="testimonials" data-aos="fade-up">
+			<div class="content">
+				<h2 class="h2">{testimonialsHeader.title}</h2>
+				<p>{testimonialsHeader.subtitle}</p>
+			</div>
+		</div>
+
+		<div class="testimonials-slider-wrap" data-aos="fade-up">
+			<div class="testimonials-slick">
+				{
+					testimonialsItems.map((item) => (
+						<TestimonialsItem
+							quote={item.quote}
+							author={item.author}
+							avatar={item.avatar}
+						/>
+					))
+				}
+			</div>
+
+			<div class="testimonials-nav">
+				<button type="button" class="testimonials-arrow testimonials-prev" aria-label="Previous testimonial">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+						<path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+				</button>
+				<button type="button" class="testimonials-arrow testimonials-next" aria-label="Next testimonial">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+						<path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+				</button>
+			</div>
+		</div>
+
+		<div class="testimonials-badges" data-aos="fade-up">
+			{
+				reviewBadges.map((badge, index) => (
+					<>
+						<a class="testimonials-badge-item" href={badge.url} target="_blank">
+							<img src={badge.src} alt={badge.alt} class="testimonials-badge-img" loading="lazy" />
+						</a>
+						{index < reviewBadges.length - 1 && <span class="testimonials-badge-divider" aria-hidden="true"></span>}
+					</>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script is:inline>
+	document.addEventListener('DOMContentLoaded', () => {
+		if (window.jQuery && window.jQuery.fn.slick) {
+			window.jQuery('.testimonials-slick').slick({
+				slidesToShow: 1,
+				slidesToScroll: 1,
+				infinite: true,
+				autoplay: false,
+				arrows: true,
+				prevArrow: window.jQuery('.testimonials-prev'),
+				nextArrow: window.jQuery('.testimonials-next'),
+				dots: false,
+			});
+		}
+	});
+</script>
