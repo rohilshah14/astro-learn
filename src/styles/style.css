@@ -823,7 +823,7 @@
 }
 .industries-card {
 	flex: 0 0 440px;
-	display: flex;
+	display: flex !important;
 	flex-direction: column;
 		gap: 20px;
 }
