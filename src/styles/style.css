@@ -820,18 +820,6 @@
 	display: flex;
 	gap: 24px;
 	width: max-content;
-	animation: industries-scroll 50s linear infinite;
-}
-.industries-slider:hover .industries-track {
-	animation-play-state: paused;
-}
-@keyframes industries-scroll {
-	0% {
-		transform: translateX(0);
-	}
-	100% {
-		transform: translateX(-50%);
-	}
 }
 .industries-card {
 	flex: 0 0 440px;
@@ -849,4 +837,24 @@
 	height: 400px;
 	object-fit: cover;
 	display: block;
+}
+
+/* Slick Carousel overrides for Industries */
+.industries-slider {
+	padding: 0 24px;
+}
+
+.industries-track.slick-initialized {
+	display: block;
+	width: 100%;
+	animation: none;
+}
+
+.industries-slick .slick-list {
+	margin: 0 -12px;
+	overflow: visible;
+}
+
+.industries-slick .slick-slide {
+	margin: 0 12px;
 }

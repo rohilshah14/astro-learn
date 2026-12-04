@@ -21,9 +21,12 @@ import '../styles/media.css';
 			href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
 			rel="stylesheet"
 		/>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
 	</head>
 	<body>
 		<slot />
+		<script is:inline src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+		<script is:inline src="/slick.min.js"></script>
 		<script is:inline src="/aos.js"></script>
 		<script is:inline>
 			AOS.init({
