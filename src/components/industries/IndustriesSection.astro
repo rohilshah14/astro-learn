@@ -1,0 +1,39 @@
+---
+import IndustriesItem from './IndustriesItem.astro';
+import { industriesHeader, industriesItems } from '../../data/industries';
+---
+
+<section class="industries-section">
+	<div class="industries" data-aos="fade-up">
+			<div class="content">
+				<h2 class="h2">{industriesHeader.title}</h2>
+				<p>{industriesHeader.subtitle}</p>
+			</div>
+			<div class="industries-slider" data-aos="fade-up">
+		<div class="industries-track">
+			{
+				industriesItems.map((item) => (
+					<IndustriesItem
+						title={item.title}
+						description={item.description}
+						image={item.image}
+						ctaText={item.ctaText}
+						ctaHref={item.ctaHref}
+					/>
+				))
+			}
+			{
+				industriesItems.map((item) => (
+					<IndustriesItem
+						title={item.title}
+						description={item.description}
+						image={item.image}
+						ctaText={item.ctaText}
+						ctaHref={item.ctaHref}
+					/>
+				))
+			}
+		</div>
+	</div>
+		</div>
+</section>
