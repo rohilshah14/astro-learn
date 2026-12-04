@@ -176,7 +176,7 @@ a:focus-visible {
 	display: inline-block;
 	padding: 10px 22px;
 	background-color: #014f4e;
-	color: #ffffff;
+	color: var(--color-surface);
 	font-size: 14px;
 	font-weight: 500;
 	line-height: 1.4;
@@ -193,11 +193,11 @@ a:focus-visible {
 .btn:hover,
 .btn:focus-visible {
 	background-color: #013c3b;
-	color: #ffffff;
+	color: var(--color-surface);
 }
 .btn.btn-transparent:hover, .btn.btn-transparent:focus-visible {
 	background-color: var(--color-text-primary);
-	color: #ffffff;
+	color: var(--color-surface);
 }
 section {
     padding: 60px 0;
