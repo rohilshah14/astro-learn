@@ -235,3 +235,21 @@
 	}
 }
 
+
+@media (max-width: 768px) {
+	.testimonials-section {
+		padding: 56px 0;
+	}
+
+	.testimonials-quote {
+		font-size: 16px;
+	}
+
+	.testimonials-badges {
+		gap: 20px;
+	}
+
+	.testimonials-badge-divider {
+		display: none;
+	}
+}
