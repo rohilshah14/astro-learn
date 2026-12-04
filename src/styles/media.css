@@ -121,6 +121,9 @@
 	.what-we-do-content  {
 		max-width: 100%;
 	}
+	.industries-card {
+		gap: 15px;
+	}
 }
 @media (max-width: 767px) {
 		section {
@@ -128,9 +131,13 @@
 } 
 	.content {
 		margin-bottom: 28px;
+		gap: 14px;
 	}
 	.h2, h2{
 		font-size: 28px;
+	}
+	h3, .h3 {
+		font-size: 22px;;
 	}
 	p {
 		font-size: 14px;
@@ -168,9 +175,6 @@
 	.what-we-do-row {
 		padding: 40px 20px;
 	}
-
-
-
 	.what-we-do-number {
 		font-size: 48px;
 	}
@@ -220,5 +224,32 @@
 	}
 	.banner-stats-list-item {
 		padding-right: 16px;
+	}
+	.industries-card {
+		flex: 0 0 270px;
+		gap: 12px;
+	}
+
+	.industries-card-img {
+		height: 200px;
+	}
+}
+
+
+@media (max-width: 768px) {
+	.testimonials-section {
+		padding: 56px 0;
+	}
+
+	.testimonials-quote {
+		font-size: 16px;
+	}
+
+	.testimonials-badges {
+		gap: 20px;
+	}
+
+	.testimonials-badge-divider {
+		display: none;
 	}
 }
