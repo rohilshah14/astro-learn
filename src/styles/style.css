@@ -1335,3 +1335,30 @@
 .header-mega-featured-link:hover {
 	opacity: 0.8;
 }
+
+/* Hover & Smooth Transition for Mega Menu */
+.header-mega-menu {
+	display: block;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateY(-8px);
+	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.header-nav-item.is-open .header-mega-menu,
+.header-nav-item.has-dropdown:hover .header-mega-menu {
+	display: block;
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translateY(0);
+}
+
+.header-nav-item.has-dropdown:hover .header-nav-trigger {
+	background-color: #f3f4f6;
+}
+
+.header-nav-item.has-dropdown:hover .header-chevron {
+	transform: rotate(180deg);
+}
