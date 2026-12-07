@@ -1,0 +1,21 @@
+---
+import CaseStudyItem from './item.astro';
+import { caseStudyItems } from '../../data/caseStudy';
+---
+
+<section class="case-study-section">
+	<ul>
+		{
+		caseStudyItems.map((item) => (
+			<CaseStudyItem
+				eyebrow={item.eyebrow}
+				title={item.title}
+				description={item.description}
+				ctaText={item.ctaText}
+				ctaHref={item.ctaHref}
+				image={item.image}
+			/>
+		))
+	}
+	</ul>
+</section>

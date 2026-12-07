@@ -1,0 +1,37 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	description: string;
+	ctaText: string;
+	ctaHref: string;
+	image: string;
+}
+
+const { eyebrow, title, description, ctaText, ctaHref, image } = Astro.props;
+---
+
+<li data-aos="fade-up">
+	<div class="case-study-media">
+		<img
+			src={image}
+			alt={title}
+			class="case-study-img"
+			loading="lazy"
+		/>
+	</div>
+
+	<div class="case-study-content">
+		<div class="case-study-inner">
+			<div class="case-study-eyebrow">
+				<span class="case-study-line" aria-hidden="true"></span>
+				<span>{eyebrow}</span>
+			</div>
+			<h2 class="h2">{title}</h2>
+			<p>{description}</p>
+			<div class="cta">
+				<a href={ctaHref} class="btn btn-black">{ctaText}</a>
+			</div>
+		</div>
+	</div>
+</li>

@@ -1,0 +1,25 @@
+---
+import TrustedBrandItem from './item.astro';
+import { trustedBrandsData } from '../../data/trustedBrands';
+---
+
+<section class="trusted-brands-section">
+	<div class="container">
+		<div class="trusted-brands-wrap" data-aos="fade-up">
+			<div class="trusted-brands-title">{trustedBrandsData.title}</div>
+			<div class="trusted-brands-rows">
+				{
+					trustedBrandsData.rows.map((row) => (
+						<div class="trusted-brands-row">
+							{
+								row.map((brand) => (
+									<TrustedBrandItem name={brand.name} color={brand.color} />
+								))
+							}
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

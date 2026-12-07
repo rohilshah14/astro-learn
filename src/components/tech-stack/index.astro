@@ -1,0 +1,111 @@
+---
+import TechStackItem from './item.astro';
+import { techStackHeader, techStackCategories } from '../../data/techStack';
+---
+
+<section class="tech-stack-section">
+	<div class="container">
+		<div class="tech-stack-header" data-aos="fade-up">
+			<div class="content">
+				<h2 class="h2">{techStackHeader.title}</h2>
+				<p>{techStackHeader.subtitle}</p>
+			</div>
+		</div>
+
+		<div class="tech-stack-tabs-wrap" data-aos="fade-up">
+			<div class="tech-stack-tabs" role="tablist" aria-label="Technology Categories">
+				{
+					techStackCategories.map((cat, index) => (
+						<button
+							type="button"
+							role="tab"
+							class:list={['tech-stack-tab', { 'is-active': index === 0 }]}
+							data-tab={cat.id}
+							aria-selected={index === 0 ? 'true' : 'false'}
+						>
+							<span>{cat.label}</span>
+							<span class="tech-stack-tab-dot" aria-hidden="true">^</span>
+						</button>
+					))
+				}
+			</div>
+
+			<div class="tech-stack-panels">
+				{
+					techStackCategories.map((cat, index) => (
+						<div
+							class:list={['tech-stack-panel-group', { 'is-active': index === 0 }]}
+							data-panel={cat.id}
+						>
+							<button
+								type="button"
+								class:list={['tech-stack-accordion-btn', { 'is-active': index === 0 }]}
+								data-tab={cat.id}
+								aria-expanded={index === 0 ? 'true' : 'false'}
+							>
+								<span>{cat.label}</span>
+								<svg class="tech-stack-accordion-chevron" width="14" height="14" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+									<path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+							</button>
+							<div
+								class:list={['tech-stack-panel', { 'is-active': index === 0 }]}
+								role="tabpanel"
+							>
+								<div class="tech-stack-grid">
+									{
+										cat.tools.map((tool) => (
+											<TechStackItem
+												name={tool.name}
+												short={tool.short}
+												color={tool.color}
+											/>
+										))
+									}
+								</div>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<script is:inline>
+	document.addEventListener('DOMContentLoaded', () => {
+		const tabs = document.querySelectorAll('.tech-stack-tab');
+		const accordionBtns = document.querySelectorAll('.tech-stack-accordion-btn');
+		const groups = document.querySelectorAll('.tech-stack-panel-group');
+
+		const activateCategory = (target) => {
+			tabs.forEach((t) => {
+				const match = t.getAttribute('data-tab') === target;
+				t.classList.toggle('is-active', match);
+				t.setAttribute('aria-selected', String(match));
+			});
+			accordionBtns.forEach((b) => {
+				const match = b.getAttribute('data-tab') === target;
+				b.classList.toggle('is-active', match);
+				b.setAttribute('aria-expanded', String(match));
+			});
+			groups.forEach((g) => {
+				const match = g.getAttribute('data-panel') === target;
+				g.classList.toggle('is-active', match);
+				g.querySelector('.tech-stack-panel')?.classList.toggle('is-active', match);
+			});
+		};
+
+		tabs.forEach((tab) => {
+			tab.addEventListener('click', () => {
+				activateCategory(tab.getAttribute('data-tab'));
+			});
+		});
+
+		accordionBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				activateCategory(btn.getAttribute('data-tab'));
+			});
+		});
+	});
+</script>

@@ -1,0 +1,12 @@
+---
+interface Props {
+	name: string;
+	color: string;
+}
+
+const { name, color } = Astro.props;
+---
+
+<div class="trusted-brands-item">
+	<span class="trusted-brands-logo-text" style={`color: ${color};`}>{name}</span>
+</div>
