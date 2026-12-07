@@ -1310,7 +1310,6 @@
 	flex-direction: column;
 	gap: 16px;
 }
-
 .header-mega-featured-title {
 	font-size: 16px;
 	font-weight: 600;
@@ -1318,7 +1317,6 @@
 	color: var(--color-text-primary);
 	margin-bottom: 0;
 }
-
 .header-mega-featured-img {
 	width: 100%;
 	height: auto;
@@ -1327,7 +1325,6 @@
 	object-fit: cover;
 	display: block;
 }
-
 .header-mega-featured-link {
 	font-size: 14px;
 	font-weight: 600;
@@ -1335,7 +1332,6 @@
 	text-decoration: none;
 	transition: opacity 0.2s ease;
 }
-
 .header-mega-featured-link:hover {
 	opacity: 0.8;
 }
