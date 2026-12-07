@@ -34,20 +34,35 @@ import { techStackHeader, techStackCategories } from '../../data/techStack';
 				{
 					techStackCategories.map((cat, index) => (
 						<div
-							class:list={['tech-stack-panel', { 'is-active': index === 0 }]}
+							class:list={['tech-stack-panel-group', { 'is-active': index === 0 }]}
 							data-panel={cat.id}
-							role="tabpanel"
 						>
-							<div class="tech-stack-grid">
-								{
-									cat.tools.map((tool) => (
-										<TechStackItem
-											name={tool.name}
-											short={tool.short}
-											color={tool.color}
-										/>
-									))
-								}
+							<button
+								type="button"
+								class:list={['tech-stack-accordion-btn', { 'is-active': index === 0 }]}
+								data-tab={cat.id}
+								aria-expanded={index === 0 ? 'true' : 'false'}
+							>
+								<span>{cat.label}</span>
+								<svg class="tech-stack-accordion-chevron" width="14" height="14" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+									<path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+							</button>
+							<div
+								class:list={['tech-stack-panel', { 'is-active': index === 0 }]}
+								role="tabpanel"
+							>
+								<div class="tech-stack-grid">
+									{
+										cat.tools.map((tool) => (
+											<TechStackItem
+												name={tool.name}
+												short={tool.short}
+												color={tool.color}
+											/>
+										))
+									}
+								</div>
 							</div>
 						</div>
 					))
@@ -60,20 +75,36 @@ import { techStackHeader, techStackCategories } from '../../data/techStack';
 <script is:inline>
 	document.addEventListener('DOMContentLoaded', () => {
 		const tabs = document.querySelectorAll('.tech-stack-tab');
-		const panels = document.querySelectorAll('.tech-stack-panel');
+		const accordionBtns = document.querySelectorAll('.tech-stack-accordion-btn');
+		const groups = document.querySelectorAll('.tech-stack-panel-group');
+
+		const activateCategory = (target) => {
+			tabs.forEach((t) => {
+				const match = t.getAttribute('data-tab') === target;
+				t.classList.toggle('is-active', match);
+				t.setAttribute('aria-selected', String(match));
+			});
+			accordionBtns.forEach((b) => {
+				const match = b.getAttribute('data-tab') === target;
+				b.classList.toggle('is-active', match);
+				b.setAttribute('aria-expanded', String(match));
+			});
+			groups.forEach((g) => {
+				const match = g.getAttribute('data-panel') === target;
+				g.classList.toggle('is-active', match);
+				g.querySelector('.tech-stack-panel')?.classList.toggle('is-active', match);
+			});
+		};
 
 		tabs.forEach((tab) => {
 			tab.addEventListener('click', () => {
-				const target = tab.getAttribute('data-tab');
-				tabs.forEach((t) => {
-					t.classList.remove('is-active');
-					t.setAttribute('aria-selected', 'false');
-				});
-				panels.forEach((p) => {
-					p.classList.toggle('is-active', p.getAttribute('data-panel') === target);
-				});
-				tab.classList.add('is-active');
-				tab.setAttribute('aria-selected', 'true');
+				activateCategory(tab.getAttribute('data-tab'));
+			});
+		});
+
+		accordionBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				activateCategory(btn.getAttribute('data-tab'));
 			});
 		});
 	});

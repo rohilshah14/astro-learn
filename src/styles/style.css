@@ -1300,3 +1300,7 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
+
+.tech-stack-accordion-btn {
+	display: none;
+}
