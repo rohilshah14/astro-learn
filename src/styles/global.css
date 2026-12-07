@@ -71,7 +71,23 @@ a {
 svg {
 	transition: var(--transition);
 }
-
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+    background: #dee2e6;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+    background: #1c1c1c;
+    min-height: 100px;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:window-inactive {
+    background: #1c1c1c;
+}
 .h1,
 h1 {
 	font-size: 48px;

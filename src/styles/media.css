@@ -342,6 +342,15 @@
 	.case-study-inner .h2 {
 		font-size: 30px;
 	}
+		.trusted-brands-wrap {
+		padding: 36px 0;
+	}
+
+	.trusted-brands-row {
+		gap: 24px;
+	}
+
+	.trusted-brands-logo-text {
+		font-size: 14px;
+	}
 }
-
-
