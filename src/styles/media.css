@@ -14,8 +14,21 @@
 .ai-approach-grid ul {
 	padding: 0;
 }
+.footer-grid {
+	    grid-template-columns: 1.3fr 0.8fr 1.5fr 1.5fr 0.8fr;
+		gap: 24px;
+		padding-bottom: 30px;
+}
+.footer-heading {
+	font-size: 18px;
+}
 }
 @media (max-width: 1024px) {
+	.footer-grid {
+	   display: flex;
+	   flex-wrap: wrap;
+	   justify-content: space-between;
+}
 	.home-banner-text {
 		max-width: 100%;
 	}
@@ -43,6 +56,12 @@
 
 }
 @media (max-width: 991px) {
+	.footer-contact {
+		width: 100%;
+		flex-direction: row;
+		justify-content: space-between;
+		flex-wrap: wrap;
+	}
 	.contact-card {
 		grid-template-columns: 1fr;
 	}
@@ -203,6 +222,10 @@
 	}
 }
 @media (max-width: 767px) {
+	.footer-bottom {
+		flex-direction: column;
+		justify-content: center;
+	}
 		section {
     padding: 40px 0;
 } 
@@ -354,3 +377,4 @@
 		font-size: 14px;
 	}
 }
+
