@@ -1,4 +1,4 @@
-# KrishaWeb Astro Landing Page
+# Astro Landing Page
 
 A modern, responsive landing page built with **Astro 7**, **Bootstrap 5**, **Slick Carousel**, and **AOS (Animate On Scroll)**.
 
@@ -29,7 +29,7 @@ learn-astro/
 │   └── real-project.webp
 ├── src/
 │   ├── assets/
-│   │   └── black-logo.svg      # KrishaWeb header logo
+│   │   └── black-logo.svg      # header logo
 │   ├── components/             # Modular section components (index.astro + item.astro)
 │   │   ├── ai-approach/
 │   │   ├── awards/
@@ -63,7 +63,6 @@ learn-astro/
 ## Key Features
 
 - **Sticky Header & Mega-Menu**: Smooth hover/click mega-menu dropdowns (`About`, `White Label`, `Resources`, etc.) and a slide-in full-screen mobile drawer with accordion submenus.
-- **Dark / Light Mode**: Global CSS variable theme switching (`[data-theme="dark"]`) triggered from the header moon icon and persisted in `localStorage`.
 - **Interactive Sections**:
   - **Industries We Work With**: Auto-playing Slick Carousel with responsive breakpoints.
   - **What Our Clients Say**: Slick testimonial slider with custom navigation arrows and review badges (`Clutch`, `Google Reviews`, `GoodFirms`).
