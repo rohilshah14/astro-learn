@@ -122,7 +122,7 @@
     top: 100%;
     left: 0;
     right: 0;
-    background-color: #ffffff;
+    background-color: var(--color-surface);
     border-top: 1px solid var(--color-border);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
     padding: 20px 24px;
@@ -193,9 +193,9 @@
       color 0.2s ease;
   }
   .tech-stack-accordion-btn.is-active {
-    background-color: #000000;
-    color: #ffffff;
-    border-bottom-color: #000000;
+    background-color: var(--color-black);
+    color: var(--color-surface);
+    border-bottom-color: var(--color-black);
   }
   .tech-stack-accordion-chevron {
     transition: transform 0.2s ease;

@@ -2,15 +2,23 @@
 :root {
   --font-sans:
     "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-bg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-muted: #f4f4f5;
   --color-text-primary: #1a1a1a;
   --color-text-secondary: #333333;
   --color-text-muted: #cfd4da;
   --color-border: #e5e7eb;
+  --color-black: #000000;
+  --color-light-gray: #6b7280;
+  --color-gray-300: #4b5563;
   --color-border-hover: #d1d5db;
+  --color-white-300: #f3f4f6;
+  --color-light-white-300: #f9fafb;
+  --color-light-300: #eef6f6;
   --color-accent: #014f4e;
+  --color-black-300: #111827;
+  --color-dark-blue: #2563eb;
+  --color-light-accent: #005457;
   --color-accent-hover: #013c3b;
   --fs-title: 38px;
   --fs-subtitle: 15px;
@@ -23,6 +31,12 @@
   --radius-card: 10px;
   --transition: all 0.3s ease-in-out;
   --transition-accordion: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --linear-gradient: linear-gradient(
+    155deg,
+    #0c9c9a 0%,
+    #014f4e 48%,
+    #021d1d 100%
+  );
   --box-shadow:
     0px -4px 6px -3px rgba(151, 151, 151, 0.2),
     0px 4px 6px rgba(140, 140, 140, 0.2);
@@ -48,7 +62,7 @@ body {
   font-size: var(--fs-body);
   font-weight: 400;
   color: var(--color-text-primary);
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   width: 100%;
   min-height: 100%;
   overflow-x: hidden;
@@ -206,9 +220,9 @@ a:focus-visible {
   color: var(--color-surface);
 }
 .btn.btn-black {
-  background-color: #000000;
+  background-color: var(--color-black);
   color: var(--color-surface);
-  border: 1px solid #000000;
+  border: 1px solid var(--color-black);
 }
 .btn.btn-black:hover {
   background-color: #1f2937;
