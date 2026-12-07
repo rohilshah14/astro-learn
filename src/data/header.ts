@@ -11,13 +11,21 @@ export interface BrandLink {
 	badgeText: string;
 }
 
+export interface NavFeatured {
+	title: string;
+	image: string;
+	ctaText: string;
+	ctaHref: string;
+}
+
 export interface NavDropdown {
 	heading: string;
 	subheading: string;
 	cards: DropdownCard[];
-	brandsHeading: string;
-	brandsSubheading: string;
-	brands: BrandLink[];
+	featured?: NavFeatured;
+	brandsHeading?: string;
+	brandsSubheading?: string;
+	brands?: BrandLink[];
 }
 
 export interface NavItem {
@@ -46,11 +54,45 @@ export const headerData = {
 			id: 'about',
 			label: 'About',
 			href: '#about',
+			hasDropdown: true,
+			dropdown: {
+				heading: 'About Us',
+				subheading: 'Meet the team and the thinking behind everything we build.',
+				cards: [
+					{ title: 'About KrishaWeb', description: 'Building digital products for global businesses since 2008.', href: '#about-krishaweb' },
+					{ title: 'Our Process', description: 'How we scope, build and hand over every project we take on.', href: '#our-process' },
+					{ title: 'Teams', description: 'The people who design, build and ship your project.', href: '#teams' },
+					{ title: 'Career', description: 'Open roles for developers, designers and strategists who want real work.', href: '#career' },
+				],
+				featured: {
+					title: 'AI, Design & Development for businesses worldwide, on the ground in the US, Australia and India.',
+					image: 'https://d1hdtc0tbqeghx.cloudfront.net/wp-content/uploads/2023/05/22064038/Untitled-1.png',
+					ctaText: 'Explore More >>',
+					ctaHref: '#explore-more',
+				},
+			},
 		},
 		{
 			id: 'white-label',
 			label: 'White Label',
 			href: '#white-label',
+			hasDropdown: true,
+			dropdown: {
+				heading: 'White Label Solutions',
+				subheading: 'Our work. Your brand. Everything your clients need, delivered under your name.',
+				cards: [
+					{ title: 'White Label Design', description: 'Pixel-perfect UI/UX and web design delivered under your brand, on your timeline.', href: '#white-label-design' },
+					{ title: 'White Label Development', description: 'Full-stack web development for agencies who need reliable delivery without the overhead.', href: '#white-label-development' },
+					{ title: 'White Label Vibe Coding & AI Development', description: 'AI development and vibe coding delivered as your own - AI builds rescued, productionized, and shipped, branded for you.', href: '#white-label-ai' },
+					{ title: 'White Label Digital Marketing', description: 'SEO, paid media, and content strategy delivered as your own - built for your clients, branded for you.', href: '#white-label-marketing' },
+				],
+				featured: {
+					title: 'White Label Partner Scorecard: Score Partners Before You Sign',
+					image: 'https://d1hdtc0tbqeghx.cloudfront.net/wp-content/uploads/2026/09/11110857/White-Label-Development-Partner-Scorecard.webp',
+					ctaText: 'Download Now >>',
+					ctaHref: '#download-scorecard',
+				},
+			},
 		},
 		{
 			id: 'capabilities',
