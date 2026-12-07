@@ -261,3 +261,24 @@
 		display: none;
 	}
 }
+
+@media (max-width: 991px) {
+	.case-study-grid {
+		grid-template-columns: 1fr;
+		min-height: auto;
+	}
+
+	.case-study-content {
+		padding: 48px 32px;
+	}
+}
+
+@media (max-width: 768px) {
+	.case-study-content {
+		padding: 40px 20px;
+	}
+
+	.case-study-inner .h2 {
+		font-size: 30px;
+	}
+}

@@ -1,0 +1,30 @@
+---
+import { caseStudyData } from '../../data/caseStudy';
+---
+
+<section class="case-study-section">
+	<div class="case-study-grid" data-aos="fade-up">
+		<div class="case-study-media">
+			<img
+				src={caseStudyData.image.src}
+				alt={caseStudyData.image.alt}
+				class="case-study-img"
+				loading="lazy"
+			/>
+		</div>
+
+		<div class="case-study-content">
+			<div class="case-study-inner">
+				<div class="case-study-eyebrow">
+					<span class="case-study-line" aria-hidden="true"></span>
+					<span>{caseStudyData.eyebrow}</span>
+				</div>
+				<h2 class="h2">{caseStudyData.title}</h2>
+				<p>{caseStudyData.description}</p>
+				<div class="cta">
+					<a href={caseStudyData.ctaHref} class="btn btn-black">{caseStudyData.ctaText}</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
