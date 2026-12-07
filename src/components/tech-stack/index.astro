@@ -1,0 +1,80 @@
+---
+import TechStackItem from './item.astro';
+import { techStackHeader, techStackCategories } from '../../data/techStack';
+---
+
+<section class="tech-stack-section">
+	<div class="container">
+		<div class="tech-stack-header" data-aos="fade-up">
+			<div class="content">
+				<h2 class="h2">{techStackHeader.title}</h2>
+				<p>{techStackHeader.subtitle}</p>
+			</div>
+		</div>
+
+		<div class="tech-stack-tabs-wrap" data-aos="fade-up">
+			<div class="tech-stack-tabs" role="tablist" aria-label="Technology Categories">
+				{
+					techStackCategories.map((cat, index) => (
+						<button
+							type="button"
+							role="tab"
+							class:list={['tech-stack-tab', { 'is-active': index === 0 }]}
+							data-tab={cat.id}
+							aria-selected={index === 0 ? 'true' : 'false'}
+						>
+							<span>{cat.label}</span>
+							<span class="tech-stack-tab-dot" aria-hidden="true">^</span>
+						</button>
+					))
+				}
+			</div>
+
+			<div class="tech-stack-panels">
+				{
+					techStackCategories.map((cat, index) => (
+						<div
+							class:list={['tech-stack-panel', { 'is-active': index === 0 }]}
+							data-panel={cat.id}
+							role="tabpanel"
+						>
+							<div class="tech-stack-grid">
+								{
+									cat.tools.map((tool) => (
+										<TechStackItem
+											name={tool.name}
+											short={tool.short}
+											color={tool.color}
+										/>
+									))
+								}
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<script is:inline>
+	document.addEventListener('DOMContentLoaded', () => {
+		const tabs = document.querySelectorAll('.tech-stack-tab');
+		const panels = document.querySelectorAll('.tech-stack-panel');
+
+		tabs.forEach((tab) => {
+			tab.addEventListener('click', () => {
+				const target = tab.getAttribute('data-tab');
+				tabs.forEach((t) => {
+					t.classList.remove('is-active');
+					t.setAttribute('aria-selected', 'false');
+				});
+				panels.forEach((p) => {
+					p.classList.toggle('is-active', p.getAttribute('data-panel') === target);
+				});
+				tab.classList.add('is-active');
+				tab.setAttribute('aria-selected', 'true');
+			});
+		});
+	});
+</script>

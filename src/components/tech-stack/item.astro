@@ -1,0 +1,16 @@
+---
+interface Props {
+	name: string;
+	short: string;
+	color: string;
+}
+
+const { name, short, color } = Astro.props;
+---
+
+<div class="tech-stack-card">
+	<div class="tech-stack-icon-wrap">
+		<span class="tech-stack-icon" style={`background-color: ${color};`}>{short}</span>
+	</div>
+	<div class="tech-stack-label">{name}</div>
+</div>
