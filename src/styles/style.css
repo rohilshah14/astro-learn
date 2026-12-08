@@ -1562,3 +1562,64 @@ color: var(--color-light-gray);
 	font-size: 13px;
 	color: #6b7280;
 }
+
+/* Blog Filter Dropdown */
+.blog-filter-dropdown {
+	position: relative;
+}
+
+.blog-filter-menu {
+	display: none;
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	z-index: 50;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 10px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+	padding: 8px 0;
+	min-width: 210px;
+	max-height: 240px;
+	overflow-y: auto;
+}
+
+.blog-dropdown-toggle svg {
+	transition: transform 0.2s ease;
+}
+
+.blog-filter-dropdown.is-open .blog-dropdown-toggle svg {
+	transform: rotate(180deg);
+}
+
+.blog-filter-dropdown.is-open .blog-filter-menu {
+	display: flex;
+	flex-direction: column;
+}
+
+.blog-filter-menu a,
+.blog-filter-menu button {
+	display: block;
+	width: 100%;
+	text-align: left;
+	padding: 10px 18px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--color-text-primary);
+	background: transparent;
+	border: none;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.blog-filter-menu a:hover,
+.blog-filter-menu button:hover {
+	background-color: var(--color-surface-muted);
+	color: var(--color-accent);
+}
+
+.blog-filter-bar {
+	position: relative;
+	z-index: 20;
+}

@@ -26,14 +26,6 @@ const regularPosts = posts.slice(2);
 		<div class="content" data-aos="fade-up">
 			<h1 class="h1">Latest Insights</h1>
 		</div>
-
-		
----
-import { getCategories } from "../../lib/sanity/category";
-
-const categories = await getCategories();
----
-
 <div class="blog-filter-bar" data-aos="fade-up">
   <div class="blog-filter-list">
     <a href="/blog/" class="blog-filter-btn is-active">
@@ -118,3 +110,35 @@ const categories = await getCategories();
 		)}
 	</div>
 </section>
+
+<script is:inline>
+	document.addEventListener('DOMContentLoaded', () => {
+		const dropdowns = document.querySelectorAll('.blog-filter-dropdown');
+
+		const closeAll = () => {
+			dropdowns.forEach((d) => {
+				d.classList.remove('is-open');
+				d.querySelector('.blog-dropdown-toggle')?.setAttribute('aria-expanded', 'false');
+			});
+		};
+
+		dropdowns.forEach((dropdown) => {
+			const toggle = dropdown.querySelector('.blog-dropdown-toggle');
+			toggle?.addEventListener('click', (e) => {
+				e.stopPropagation();
+				const wasOpen = dropdown.classList.contains('is-open');
+				closeAll();
+				if (!wasOpen) {
+					dropdown.classList.add('is-open');
+					toggle.setAttribute('aria-expanded', 'true');
+				}
+			});
+		});
+
+		document.addEventListener('click', (e) => {
+			if (!(e.target instanceof Element) || !e.target.closest('.blog-filter-dropdown')) {
+				closeAll();
+			}
+		});
+	});
+</script>
