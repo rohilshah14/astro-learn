@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import HeaderSection from '../../components/header/index.astro';
 import BlogSection from '../../components/blog/index.astro';
 import FooterSection from '../../components/footer/index.astro';
-import { getBlogPosts } from '../../lib/sanity';
+import { getBlogPosts } from '../../lib/blogSanity';
 
 const posts = await getBlogPosts();
 ---
@@ -12,6 +12,7 @@ const posts = await getBlogPosts();
 	<HeaderSection />
 	<main>
 		<BlogSection posts={posts} />
+        <pre>{JSON.stringify(posts, null, 2)}</pre>
 	</main>
 	<FooterSection />
 </Layout>

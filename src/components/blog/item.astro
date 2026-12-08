@@ -1,5 +1,5 @@
 ---
-import type { BlogPost } from '../../lib/sanity';
+import type { BlogPost } from '../../lib/blogSanity';
 
 interface Props {
 	post: BlogPost;
@@ -28,9 +28,10 @@ const formattedDate = new Date(post.publishedAt).toLocaleDateString('en-US', {
 		<div class="blog-card-meta">
 			<span class="blog-card-date">{formattedDate}</span>
 			<span class="blog-card-sep" aria-hidden="true">|</span>
-			<span class="blog-card-category">Insights</span>
+			<a href={`/blog/${post.category?.slug.current}`}>  {post.category?.title ?? "Uncategorized"}
+			</a>
 			<span class="blog-card-sep" aria-hidden="true">|</span>
-			<span class="blog-card-author">By KrishaWeb</span>
+			<a href={`/blog/${post.author?.slug.current}`}>{post.author?.name ?? "By Krishaweb"}</a>
 		</div>
 	</div>
 </article>

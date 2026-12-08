@@ -28,7 +28,7 @@ export default defineType({
       name: "role",
       title: "Designation",
       type: "string",
-      description: "Example: Lead – Custom Development",
+      description: "Example: Lead - Custom Development",
     }),
 
     defineField({

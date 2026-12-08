@@ -8,22 +8,6 @@ export default defineType({
 
   fields: [
     defineField({
-      name: "parentCategory",
-      title: "Parent Category",
-      type: "string",
-      options: {
-        list: [
-          { title: "Design", value: "design" },
-          { title: "Development", value: "development" },
-          { title: "Marketing", value: "marketing" },
-          { title: "Company", value: "company" },
-        ],
-        layout: "dropdown",
-      },
-      validation: (Rule) => Rule.required(),
-    }),
-
-    defineField({
       name: "title",
       title: "Subcategory Name",
       type: "string",
@@ -32,12 +16,20 @@ export default defineType({
 
     defineField({
       name: "slug",
-      title: "Subcategory Slug",
+      title: "Slug",
       type: "slug",
       options: {
         source: "title",
         maxLength: 96,
       },
+      validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: "parentCategory",
+      title: "Parent Category",
+      type: "reference",
+      to: [{ type: "parentCategory" }],
       validation: (Rule) => Rule.required(),
     }),
 
@@ -52,14 +44,12 @@ export default defineType({
   preview: {
     select: {
       title: "title",
-      parentCategory: "parentCategory",
+      parent: "parentCategory.title",
     },
-    prepare({ title, parentCategory }) {
+    prepare({ title, parent }) {
       return {
         title,
-        subtitle: parentCategory
-          ? `Parent: ${parentCategory}`
-          : "No Parent",
+        subtitle: parent ? `Parent: ${parent}` : "No Parent",
       };
     },
   },
