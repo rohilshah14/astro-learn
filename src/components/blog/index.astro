@@ -1,0 +1,28 @@
+---
+import BlogItem from './item.astro';
+import type { BlogPost } from '../../lib/sanity';
+
+interface Props {
+	posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section class="blog-section">
+	<div class="container">
+		<div class="blog-header" data-aos="fade-up">
+			<div class="blog-eyebrow">INSIGHTS &amp; ARTICLES</div>
+			<h1 class="h1">Blog</h1>
+			<p>Practical articles on AI engineering, web development, design, and digital growth from the KrishaWeb team.</p>
+		</div>
+
+		<div class="blog-grid" data-aos="fade-up">
+			{
+				posts.map((post) => (
+					<BlogItem post={post} />
+				))
+			}
+		</div>
+	</div>
+</section>

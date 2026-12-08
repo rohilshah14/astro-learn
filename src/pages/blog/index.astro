@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HeaderSection from '../../components/header/index.astro';
+import BlogSection from '../../components/blog/index.astro';
+import FooterSection from '../../components/footer/index.astro';
+import { getBlogPosts } from '../../lib/sanity';
+
+const posts = await getBlogPosts();
+---
+
+<Layout>
+	<HeaderSection />
+	<main>
+		<BlogSection posts={posts} />
+	</main>
+	<FooterSection />
+</Layout>
