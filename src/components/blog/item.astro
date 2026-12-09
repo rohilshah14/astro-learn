@@ -1,5 +1,5 @@
 ---
-import type { BlogPost } from '../../lib/sanity';
+import type { BlogPost } from '../../lib/blogSanity';
 
 interface Props {
 	post: BlogPost;
@@ -9,7 +9,7 @@ const { post } = Astro.props;
 const formattedDate = new Date(post.publishedAt).toLocaleDateString('en-US', {
 	year: 'numeric',
 	month: 'short',
-	day: 'numeric',
+	day: '2-digit',
 });
 ---
 
@@ -21,18 +21,17 @@ const formattedDate = new Date(post.publishedAt).toLocaleDateString('en-US', {
 	)}
 
 	<div class="blog-card-body">
-		<div class="blog-card-meta">
-			<span class="blog-card-date">{formattedDate}</span>
-		</div>
-
 		<h2 class="blog-card-title">
 			<a href={`/blog/${post.slug}`}>{post.title}</a>
 		</h2>
 
-		<p class="blog-card-excerpt">{post.description}</p>
-
-		<div class="blog-card-footer">
-			<a href={`/blog/${post.slug}`} class="blog-card-link">Read More &rarr;</a>
+		<div class="blog-card-meta">
+			<span class="blog-card-date">{formattedDate}</span>
+			<span class="blog-card-sep" aria-hidden="true">|</span>
+			<a href={`/blog/${post.category?.slug.current}`}>  {post.category?.title ?? "Uncategorized"}
+			</a>
+			<span class="blog-card-sep" aria-hidden="true">|</span>
+			<a href={`/blog/${post.author?.slug.current}`}>{post.author?.name ?? "By Krishaweb"}</a>
 		</div>
 	</div>
 </article>
