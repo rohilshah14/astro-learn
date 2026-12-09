@@ -5,6 +5,16 @@ import '../styles/slick-1.8.1.css';
 import '../styles/global.css';
 import '../styles/style.css';
 import '../styles/media.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Krishaweb Astro',
+	description = 'KrishaWeb is a full-service AI-enabled web design and development agency combining 18+ years of engineering with AI-accelerated delivery.',
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -15,10 +25,10 @@ import '../styles/media.css';
 		<link rel="icon" type="image/svg+xml" href="/favicon.png" />
 		<link rel="icon" href="/favicon.png" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Krishaweb Astro</title>
+		<title>{title}</title>
 		<meta
 			name="description"
-			content="KrishaWeb is a full-service AI-enabled web design and development agency combining 18+ years of engineering with AI-accelerated delivery."
+			content={description}
 		/>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

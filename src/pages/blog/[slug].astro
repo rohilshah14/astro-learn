@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import HeaderSection from '../../components/header/index.astro';
+import BlogDetailSection from '../../components/blog/detail.astro';
+import FooterSection from '../../components/footer/index.astro';
+import { getBlogPosts, type BlogPost } from '../../lib/blogSanity';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+	const posts = await getBlogPosts();
+	return posts.map((post) => ({
+		params: { slug: post.slug },
+		props: { post },
+	}));
+};
+
+const { post } = Astro.props as { post: BlogPost };
+const seoTitle = post.seoTitle || post.title;
+const seoDescription = post.seoDescription || post.description;
+---
+
+<Layout title={seoTitle} description={seoDescription}>
+	<HeaderSection />
+	<main>
+		<BlogDetailSection post={post} />
+	</main>
+	<FooterSection />
+</Layout>
