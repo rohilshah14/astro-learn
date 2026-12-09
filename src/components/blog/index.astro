@@ -1,5 +1,6 @@
 ---
 import BlogItem from './item.astro';
+import BlogSearch from './search.astro';
 import type { BlogPost } from '../../lib/blogSanity';
 
 import { getCategories } from "../../lib/category";
@@ -74,26 +75,7 @@ const regularPosts = posts.slice(2);
     ))}
   </div>
 
-  <button
-    type="button"
-    class="blog-search-btn"
-    aria-label="Search blog"
-  >
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="8" />
-      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-    </svg>
-  </button>
+  <BlogSearch />
 </div>
 
 
@@ -108,5 +90,7 @@ const regularPosts = posts.slice(2);
 				{regularPosts.map((post) => <BlogItem post={post} />)}
 			</div>
 		)}
+
+		<p id="blog-empty-state" class="blog-empty-state" style="display: none;">Sorry, No Blogs Available.</p>
 	</div>
 </section>

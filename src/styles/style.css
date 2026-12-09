@@ -1623,3 +1623,50 @@ color: var(--color-light-gray);
 	position: relative;
 	z-index: 20;
 }
+
+/* Blog Expandable Pill Search */
+.blog-search-wrap {
+	display: inline-flex;
+	align-items: center;
+	background-color: #000000;
+	border-radius: 999px;
+	height: 40px;
+	width: 40px;
+	overflow: hidden;
+	transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.blog-search-wrap.is-open {
+	width: 240px;
+	padding-left: 16px;
+}
+
+.blog-search-input {
+	width: 0;
+	opacity: 0;
+	border: none;
+	outline: none;
+	background: transparent;
+	color: #ffffff;
+	font-size: 13px;
+	font-family: var(--font-sans);
+	transition: width 0.3s ease, opacity 0.2s ease;
+}
+
+.blog-search-input::placeholder {
+	color: rgba(255, 255, 255, 0.65);
+}
+
+.blog-search-wrap.is-open .blog-search-input {
+	width: 100%;
+	opacity: 1;
+}
+
+.blog-search-wrap .blog-search-btn {
+	flex-shrink: 0;
+}
+
+.blog-empty-state {
+	font-size: 15px;
+	color: var(--color-text-secondary);
+}
