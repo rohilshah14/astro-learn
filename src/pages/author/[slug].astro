@@ -1,11 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Layout from '../../../layouts/Layout.astro';
-import HeaderSection from '../../../components/header/index.astro';
-import AuthorSection from '../../../components/author/index.astro';
-import FooterSection from '../../../components/footer/index.astro';
-import { getAuthors, type AuthorData } from '../../../lib/author';
-import { getBlogPosts, type BlogPost } from '../../../lib/blogSanity';
+import Layout from '../../layouts/Layout.astro';
+import HeaderSection from '../../components/header/index.astro';
+import AuthorSection from '../../components/author/index.astro';
+import FooterSection from '../../components/footer/index.astro';
+import { getAuthors, type AuthorData } from '../../lib/author';
+import { getBlogPosts, type BlogPost } from '../../lib/blogSanity';
 
 export const getStaticPaths: GetStaticPaths = async () => {
 	const [authors, allPosts] = await Promise.all([
