@@ -32,8 +32,41 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
     });
   }
-});
 
+  const dropdowns = document.querySelectorAll(".blog-filter-dropdown");
+
+  const closeAll = () => {
+    dropdowns.forEach((d) => {
+      d.classList.remove("is-open");
+      d.querySelector(".blog-dropdown-toggle")?.setAttribute(
+        "aria-expanded",
+        "false",
+      );
+    });
+  };
+
+  dropdowns.forEach((dropdown) => {
+    const toggle = dropdown.querySelector(".blog-dropdown-toggle");
+    toggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wasOpen = dropdown.classList.contains("is-open");
+      closeAll();
+      if (!wasOpen) {
+        dropdown.classList.add("is-open");
+        toggle.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      !(e.target instanceof Element) ||
+      !e.target.closest(".blog-filter-dropdown")
+    ) {
+      closeAll();
+    }
+  });
+});
 AOS.init({
   duration: 800,
   easing: "ease-out-cubic",

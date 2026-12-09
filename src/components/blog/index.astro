@@ -1,0 +1,112 @@
+---
+import BlogItem from './item.astro';
+import type { BlogPost } from '../../lib/blogSanity';
+
+import { getCategories } from "../../lib/category";
+
+const categories = await getCategories();
+
+interface Props {
+	posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+const featuredPosts = posts.slice(0, 2);
+const regularPosts = posts.slice(2);
+---
+
+<section class="blog-section">
+	<div class="container">
+		<nav aria-label="Breadcrumb" data-aos="fade-up">
+			<a href="/">Home</a>
+			<span aria-hidden="true">|</span>
+			<span>Blog</span>
+		</nav>
+
+		<div class="content" data-aos="fade-up">
+			<h1 class="h1">Latest Insights</h1>
+		</div>
+<div class="blog-filter-bar" data-aos="fade-up">
+  <div class="blog-filter-list">
+    <a href="/blog/" class="blog-filter-btn is-active">
+      All
+    </a>
+
+    {categories.map((parent) => (
+      <div class="blog-filter-dropdown">
+        <button
+          type="button"
+          class="blog-filter-btn blog-dropdown-toggle"
+          aria-expanded="false"
+        >
+          <span>{parent.title}</span>
+
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 4.5L6 7.5L9 4.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        {parent.subcategories.length > 0 && (
+          <div class="blog-filter-menu">
+            {parent.subcategories.map((sub) => (
+              <a
+                href={`/blog/category/${sub.slug.current}/`}
+                class="blog-filter-subcategory"
+              >
+                {sub.title}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <button
+    type="button"
+    class="blog-search-btn"
+    aria-label="Search blog"
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  </button>
+</div>
+
+
+		{featuredPosts.length > 0 && (
+			<div class="blog-featured-grid" data-aos="fade-up">
+				{featuredPosts.map((post) => <BlogItem post={post} />)}
+			</div>
+		)}
+
+		{regularPosts.length > 0 && (
+			<div class="blog-grid" data-aos="fade-up">
+				{regularPosts.map((post) => <BlogItem post={post} />)}
+			</div>
+		)}
+	</div>
+</section>

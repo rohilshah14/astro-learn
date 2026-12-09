@@ -367,3 +367,9 @@
     grid-template-columns: repeat(1, 1fr);
   }
 }
+
+@media (max-width: 768px) {
+	.blog-featured-grid {
+		grid-template-columns: 1fr;
+	}
+}
