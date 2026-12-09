@@ -28,10 +28,10 @@ const formattedDate = new Date(post.publishedAt).toLocaleDateString('en-US', {
 		<div class="blog-card-meta">
 			<span class="blog-card-date">{formattedDate}</span>
 			<span class="blog-card-sep" aria-hidden="true">|</span>
-			<a href={`/blog/${post.category?.slug.current}`}>  {post.category?.title ?? "Uncategorized"}
+			<a href={`/category/${post.category?.slug.current}`}>  {post.category?.title ?? "Uncategorized"}
 			</a>
 			<span class="blog-card-sep" aria-hidden="true">|</span>
-			<a href={`/blog/${post.author?.slug.current}`}>{post.author?.name ?? "By Krishaweb"}</a>
+			<a href={`/author/${post.author?.slug.current}`}>{post.author?.name ?? "By Krishaweb"}</a>
 		</div>
 	</div>
 </article>
