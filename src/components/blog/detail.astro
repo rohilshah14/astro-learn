@@ -1,0 +1,147 @@
+---
+interface Props {
+	post: any;
+}
+
+const { post } = Astro.props;
+
+const formattedDate = new Date(post.publishedAt || post._createdAt).toLocaleDateString('en-US', {
+	year: 'numeric',
+	month: 'short',
+	day: '2-digit',
+});
+
+const categoryTitle = post.categoryTitle || post.category?.title || post.category || 'Insights';
+const categorySlug = post?.category?.slug?.current;
+const authorObj = typeof post.author === 'object' && post.author !== null ? post.author : null;
+const authorName = post.authorName || authorObj?.name || (typeof post.author === 'string' ? post.author : 'KrishaWeb');
+const authorRole = post.authorRole || authorObj?.role || '';
+const authorBio = post.authorBio || authorObj?.bio || '';
+const authorImage = post.authorImage || authorObj?.image || '';
+const authorSlug = post.authorSlug || authorObj?.slug?.current || '';
+
+const blocks = Array.isArray(post.content) ? post.content : [];
+const faqs = Array.isArray(post.faqs) ? post.faqs : Array.isArray(post.faq) ? post.faq : [];
+
+const renderBlockText = (children: any[] = []) =>
+	children.map((c: any) => c?.text || '').join('');
+---
+
+<article class="blog-detail-section">
+	<div class="container">
+		<nav aria-label="Breadcrumb" data-aos="fade-up" class="blog-breadcrumb">
+			<a href="/">Home</a>
+			<span aria-hidden="true">|</span>
+			<a href="/blog/">Blog</a>
+			<span aria-hidden="true">|</span>
+			<span class="blog-breadcrumb-current">{post.title}</span>
+		</nav>
+
+		<header class="blog-detail-header" data-aos="fade-up">
+			<h1 class="h1">{post.title}</h1>
+			<div class="blog-card-meta">
+				<span class="blog-card-date">{formattedDate}</span>
+				<span class="blog-card-sep" aria-hidden="true">|</span>
+				<a class="blog-card-category" href={`/category/${categorySlug}/`}>{categoryTitle}</a>
+				<span class="blog-card-sep" aria-hidden="true">|</span>
+				<span class="blog-card-author">
+					By {authorSlug ? <a href={`/author/${authorSlug}/`}>{authorName}</a> : authorName}
+				</span>
+			</div>
+		</header>
+
+		<div class="blog-detail-content-wrap" data-aos="fade-up">
+			{post.image && (
+				<div class="blog-detail-media">
+					<img
+						src={post.image}
+						alt={post.imageAlt || post.title}
+						class="blog-detail-img"
+						loading="eager"
+					/>
+				</div>
+			)}
+
+			{post.description && (
+				<p class="blog-detail-lead">{post.description}</p>
+			)}
+
+			{blocks.length > 0 && (
+				<div class="blog-detail-body">
+					{blocks.map((block: any) => {
+						if (block._type !== 'block') return null;
+						const text = renderBlockText(block.children);
+						if (!text.trim()) return null;
+
+						if (block.style === 'h2') return <h2 class="h2">{text}</h2>;
+						if (block.style === 'h3') return <h3 class="h3">{text}</h3>;
+						if (block.style === 'h4') return <h4>{text}</h4>;
+						if (block.style === 'blockquote') return <blockquote>{text}</blockquote>;
+						return <p>{text}</p>;
+					})}
+				</div>
+			)}
+
+			{faqs.length > 0 && (
+				<div class="blog-detail-faq" data-aos="fade-up">
+					<h2 class="h2">Frequently Asked Questions</h2>
+					<div class="accordion faq-accordion" id="blogDetailFaq">
+						{faqs.map((item: any, idx: number) => {
+							const itemId = `blog-faq-${idx}`;
+							const isOpen = idx === 0;
+							return (
+								<div class="accordion-item">
+									<h3 class="accordion-header" id={`${itemId}-heading`}>
+										<button
+											class:list={['accordion-button', { collapsed: !isOpen }]}
+											type="button"
+											data-bs-toggle="collapse"
+											data-bs-target={`#${itemId}-collapse`}
+											aria-expanded={isOpen ? 'true' : 'false'}
+											aria-controls={`${itemId}-collapse`}
+										>
+											{item.question}
+										</button>
+									</h3>
+									<div
+										id={`${itemId}-collapse`}
+										class:list={['accordion-collapse collapse', { show: isOpen }]}
+										aria-labelledby={`${itemId}-heading`}
+										data-bs-parent="#blogDetailFaq"
+									>
+										<div class="accordion-body">{item.answer}</div>
+									</div>
+								</div>
+							);
+						})}
+					</div>
+				</div>
+			)}
+
+			<div class="blog-author-box" data-aos="fade-up">
+				<div class="blog-author-box-top">
+					{authorImage && (
+						<div class="blog-author-box-media">
+							<img src={authorImage} alt={authorName} class="blog-author-box-img" loading="lazy" />
+						</div>
+					)}
+					<div class="blog-author-box-info">
+						<h3 class="blog-author-box-name">
+							{authorSlug ? <a href={`/author/${authorSlug}/`}>{authorName}</a> : authorName}
+						</h3>
+						{authorRole && <div class="blog-author-box-role">{authorRole}</div>}
+						{authorBio && <p class="blog-author-box-bio">{authorBio}</p>}
+					</div>
+				</div>
+				<div class="blog-author-box-bottom">
+					<span class="blog-author-interact-label">Interact With Me</span>
+					<div class="blog-author-interact-links">
+						<a href="#twitter" aria-label="Twitter">X</a>
+						<a href="#linkedin" aria-label="LinkedIn">in</a>
+						<a href="mailto:info@krishaweb.com" aria-label="Email">@</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</article>
