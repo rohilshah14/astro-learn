@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HeaderSection from '../../components/header/index.astro';
+import AuthorListSection from '../../components/author/list.astro';
+import FooterSection from '../../components/footer/index.astro';
+import { getAuthors } from '../../lib/author';
+
+const authors = await getAuthors();
+---
+
+<Layout>
+	<HeaderSection />
+	<main>
+		<AuthorListSection authors={authors} />
+	</main>
+	<FooterSection />
+</Layout>
