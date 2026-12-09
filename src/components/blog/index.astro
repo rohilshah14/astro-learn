@@ -10,6 +10,8 @@ const categories = await getCategories();
 
 interface Props {
 	posts: BlogPost[];
+	activeCategoryTitle?: string;
+	activeCategorySlug?: string;
 	page?: {
 		currentPage: number;
 		lastPage: number;
@@ -20,17 +22,25 @@ interface Props {
 	};
 }
 
-const { posts, page } = Astro.props;
+const { posts, activeCategoryTitle, activeCategorySlug, page } = Astro.props;
 const featuredPosts = posts.slice(0, 2);
 const regularPosts = posts.slice(2);
 ---
 
 <section class="blog-section">
 	<div class="container">
-		<nav aria-label="Breadcrumb" data-aos="fade-up">
+		<nav aria-label="Breadcrumb" data-aos="fade-up" class="blog-breadcrumb">
 			<a href="/">Home</a>
 			<span aria-hidden="true">|</span>
-			<span>Blog</span>
+			{activeCategoryTitle ? (
+				<>
+					<a href="/blog/">Blog</a>
+					<span aria-hidden="true">|</span>
+					<span>{activeCategoryTitle}</span>
+				</>
+			) : (
+				<span>Blog</span>
+			)}
 		</nav>
 
 		<div class="content" data-aos="fade-up">
@@ -38,15 +48,19 @@ const regularPosts = posts.slice(2);
 		</div>
 <div class="blog-filter-bar" data-aos="fade-up">
   <div class="blog-filter-list">
-    <a href="/blog/" class="blog-filter-btn is-active">
+    <a href="/blog/" class:list={['blog-filter-btn', { 'is-active': !activeCategorySlug }]}>
       All
     </a>
 
-    {categories.map((parent) => (
+    {categories.map((parent) => {
+      const isParentActive =
+        activeCategorySlug === parent.slug.current ||
+        parent.subcategories.some((s) => s.slug.current === activeCategorySlug);
+      return (
       <div class="blog-filter-dropdown">
         <button
           type="button"
-          class="blog-filter-btn blog-dropdown-toggle"
+          class:list={['blog-filter-btn', 'blog-dropdown-toggle', { 'is-active': isParentActive }]}
           aria-expanded="false"
         >
           <span>{parent.title}</span>
@@ -81,7 +95,8 @@ const regularPosts = posts.slice(2);
           </div>
         )}
       </div>
-    ))}
+      );
+    })}
   </div>
 
   <BlogSearch />
