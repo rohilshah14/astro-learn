@@ -1,0 +1,57 @@
+---
+import type { AuthorData } from '../../lib/author';
+
+interface Props {
+	authors: AuthorData[];
+}
+
+const { authors } = Astro.props;
+---
+
+<section class="author-list-section">
+	<div class="container">
+		<nav aria-label="Breadcrumb" data-aos="fade-up" class="blog-breadcrumb">
+			<a href="/">Home</a>
+			<span aria-hidden="true">|</span>
+			<span>Authors</span>
+		</nav>
+
+		<div class="author-list-header" data-aos="fade-up">
+			<h1 class="h2">Our Authors</h1>
+		</div>
+
+		<div class="author-list-grid" data-aos="fade-up">
+			{
+				authors.map((author) => {
+					const initials = author.name
+						.split(' ')
+						.map((n) => n[0])
+						.join('')
+						.slice(0, 2)
+						.toUpperCase();
+
+					return (
+						<a href={`/author/${author.slug}/`} class="author-list-card">
+							<div class="author-list-media">
+								{author.image ? (
+									<img
+										src={author.image}
+										alt={author.name}
+										class="author-list-img"
+										loading="lazy"
+									/>
+								) : (
+									<div class="author-list-fallback" aria-hidden="true">{initials}</div>
+								)}
+							</div>
+							<div class="author-list-info">
+								<h2 class="author-list-name">{author.name}</h2>
+								{author.role && <p class="author-list-role">{author.role}</p>}
+							</div>
+						</a>
+					);
+				})
+			}
+		</div>
+	</div>
+</section>
