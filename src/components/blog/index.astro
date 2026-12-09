@@ -1,6 +1,7 @@
 ---
 import BlogItem from './item.astro';
 import BlogSearch from './search.astro';
+import BlogPagination from './pagination.astro';
 import type { BlogPost } from '../../lib/blogSanity';
 
 import { getCategories } from "../../lib/category";
@@ -9,9 +10,17 @@ const categories = await getCategories();
 
 interface Props {
 	posts: BlogPost[];
+	page?: {
+		currentPage: number;
+		lastPage: number;
+		url: {
+			prev?: string;
+			next?: string;
+		};
+	};
 }
 
-const { posts } = Astro.props;
+const { posts, page } = Astro.props;
 const featuredPosts = posts.slice(0, 2);
 const regularPosts = posts.slice(2);
 ---
@@ -93,4 +102,5 @@ const regularPosts = posts.slice(2);
 
 		<p id="blog-empty-state" class="blog-empty-state" style="display: none;">Sorry, No Blogs Available.</p>
 	</div>
+	<BlogPagination page={page} />
 </section>

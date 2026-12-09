@@ -1670,3 +1670,47 @@ color: var(--color-light-gray);
 	font-size: 15px;
 	color: var(--color-text-secondary);
 }
+
+/* Blog Pagination */
+.blog-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 48px;
+	flex-wrap: wrap;
+}
+
+.blog-page-btn {
+	min-width: 40px;
+	height: 40px;
+	padding: 0 12px;
+	border-radius: 6px;
+	background-color: #f3f4f6;
+	color: var(--color-text-primary);
+	font-size: 14px;
+	font-weight: 500;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.blog-page-btn:hover:not(.blog-page-dots):not(.is-active) {
+	background-color: #e5e7eb;
+}
+
+.blog-page-btn.is-active {
+	background-color: var(--color-accent);
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.blog-page-nav {
+	padding: 0 16px;
+}
+
+.blog-page-dots {
+	cursor: default;
+}
