@@ -32,6 +32,49 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
     });
   }
+  const wrap = document.getElementById("blog-search-wrap");
+  const toggle = document.getElementById("blog-search-toggle");
+  const input = document.getElementById("blog-search-input");
+  const emptyState = document.getElementById("blog-empty-state");
+  const cards = Array.from(document.querySelectorAll(".blog-card"));
+
+  if (!wrap || !toggle || !input) return;
+
+  toggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = wrap.classList.toggle("is-open");
+    if (isOpen) {
+      setTimeout(() => input.focus(), 150);
+    } else if (!input.value.trim()) {
+      wrap.classList.remove("is-open");
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!wrap.contains(e.target) && !input.value.trim()) {
+      wrap.classList.remove("is-open");
+    }
+  });
+
+  let debounceTimer;
+  input.addEventListener("input", () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      const query = input.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const text = (card.textContent || "").toLowerCase();
+        const match = !query || text.includes(query);
+        card.style.display = match ? "" : "none";
+        if (match) visibleCount++;
+      });
+
+      if (emptyState) {
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+    }, 300);
+  });
 
   const dropdowns = document.querySelectorAll(".blog-filter-dropdown");
 

@@ -1,0 +1,48 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import HeaderSection from '../../components/header/index.astro';
+import AuthorSection from '../../components/author/index.astro';
+import FooterSection from '../../components/footer/index.astro';
+import { getAuthors, type AuthorData } from '../../lib/author';
+import { getBlogPosts, type BlogPost } from '../../lib/blogSanity';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+	const [authors, allPosts] = await Promise.all([
+		getAuthors(),
+		getBlogPosts(),
+	]);
+
+	return authors.map((author) => {
+		const authorPosts = allPosts.filter((p: any) => {
+			const postAuthorSlug = p.authorSlug || p.author?.slug?.current || '';
+			const postAuthorName = (p.authorName || p.author?.name || p.author || '').toString().toLowerCase();
+			return (
+				postAuthorSlug === author.slug ||
+				postAuthorName === author.name.toLowerCase()
+			);
+		});
+
+		return {
+			params: { slug: author.slug },
+			props: {
+				author,
+				posts: authorPosts,
+			},
+		};
+	});
+};
+
+const { author, posts } = Astro.props as {
+	author: AuthorData;
+	posts: BlogPost[];
+};
+---
+
+<Layout>
+	<HeaderSection />
+	<main>
+		<AuthorSection author={author} posts={posts} />
+	</main>
+	<FooterSection />
+</Layout>

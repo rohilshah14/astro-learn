@@ -1,0 +1,83 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import HeaderSection from '../../components/header/index.astro';
+import BlogSection from '../../components/blog/index.astro';
+import FooterSection from '../../components/footer/index.astro';
+import { getBlogPosts, type BlogPost } from '../../lib/blogSanity';
+import { getCategories } from '../../lib/category';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+	const [categories, allPosts] = await Promise.all([
+		getCategories(),
+		getBlogPosts(),
+	]);
+
+	const paths: {
+		params: { slug: string };
+		props: { posts: BlogPost[]; categoryTitle: string; categorySlug: string };
+	}[] = [];
+
+	for (const parent of categories) {
+		const subSlugs = new Set(parent.subcategories.map((s) => s.slug.current));
+		const subTitles = new Set(parent.subcategories.map((s) => s.title.toLowerCase()));
+
+		const parentPosts = allPosts.filter((p: any) => {
+			const catSlug = p.categorySlug || p.category?.slug?.current || '';
+			const catTitle = (p.categoryTitle || p.category?.title || p.category || '').toString().toLowerCase();
+			return (
+				catSlug === parent.slug.current ||
+				catTitle === parent.title.toLowerCase() ||
+				subSlugs.has(catSlug) ||
+				subTitles.has(catTitle)
+			);
+		});
+
+		paths.push({
+			params: { slug: parent.slug.current },
+			props: {
+				posts: parentPosts,
+				categoryTitle: parent.title,
+				categorySlug: parent.slug.current,
+			},
+		});
+
+		for (const sub of parent.subcategories) {
+			const subPosts = allPosts.filter((p: any) => {
+				const catSlug = p.categorySlug || p.category?.slug?.current || '';
+				const catTitle = (p.categoryTitle || p.category?.title || p.category || '').toString().toLowerCase();
+				return catSlug === sub.slug.current || catTitle === sub.title.toLowerCase();
+			});
+
+			paths.push({
+				params: { slug: sub.slug.current },
+				props: {
+					posts: subPosts,
+					categoryTitle: sub.title,
+					categorySlug: sub.slug.current,
+				},
+			});
+		}
+	}
+
+	return paths;
+};
+
+const { posts, categoryTitle, categorySlug } = Astro.props as {
+	posts: BlogPost[];
+	categoryTitle: string;
+	categorySlug: string;
+};
+---
+
+<Layout>
+	<HeaderSection />
+	<main>
+		<BlogSection
+			posts={posts}
+			activeCategoryTitle={categoryTitle}
+			activeCategorySlug={categorySlug}
+		/>
+	</main>
+	<FooterSection />
+</Layout>

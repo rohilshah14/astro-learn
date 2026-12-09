@@ -1,0 +1,62 @@
+---
+import BlogItem from '../blog/item.astro';
+import type { AuthorData } from '../../lib/author';
+import type { BlogPost } from '../../lib/blogSanity';
+
+interface Props {
+	author: AuthorData;
+	posts: BlogPost[];
+}
+
+const { author, posts } = Astro.props;
+const initials = author.name
+	.split(' ')
+	.map((n) => n[0])
+	.join('')
+	.slice(0, 2)
+	.toUpperCase();
+---
+
+<section class="author-section">
+	<div class="container">
+		<nav aria-label="Breadcrumb" data-aos="fade-up" class="blog-breadcrumb">
+			<a href="/">Home</a>
+			<span aria-hidden="true">|</span>
+			<a href="/blog/">Blog</a>
+			<span aria-hidden="true">|</span>
+			<span>{author.name}</span>
+		</nav>
+
+		<div class="author-hero-card" data-aos="fade-up">
+			<div class="author-avatar-wrap">
+				{author.image ? (
+					<img src={author.image} alt={author.name} class="author-avatar-img" loading="lazy" />
+				) : (
+					<div class="author-avatar-fallback" aria-hidden="true">{initials}</div>
+				)}
+			</div>
+
+			<div class="author-info">
+				<div class="author-eyebrow">AUTHOR PROFILE</div>
+				<h1 class="h2">{author.name}</h1>
+				{author.role && <div class="author-role">{author.role}</div>}
+				{author.bio && <p class="author-bio">{author.bio}</p>}
+				<div class="author-stats">
+					<span class="author-stat-pill">{posts.length} {posts.length === 1 ? 'Article' : 'Articles'} Published</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="author-posts-header" data-aos="fade-up">
+			<h2 class="h2">Articles by {author.name}</h2>
+		</div>
+
+		{posts.length > 0 ? (
+			<div class="blog-grid" data-aos="fade-up">
+				{posts.map((post) => <BlogItem post={post} />)}
+			</div>
+		) : (
+			<p class="blog-empty-state">No articles published by this author yet.</p>
+		)}
+	</div>
+</section>

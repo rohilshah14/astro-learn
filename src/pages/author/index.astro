@@ -1,18 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import HeaderSection from '../../components/header/index.astro';
-import BlogSection from '../../components/blog/index.astro';
+import AuthorListSection from '../../components/author/list.astro';
 import FooterSection from '../../components/footer/index.astro';
-import { getBlogPosts } from '../../lib/blogSanity';
+import { getAuthors } from '../../lib/author';
 
-const posts = await getBlogPosts();
+const authors = await getAuthors();
 ---
 
 <Layout>
 	<HeaderSection />
 	<main>
-		<BlogSection posts={posts} />
-        <pre>{JSON.stringify(posts, null, 2)}</pre>
+		<AuthorListSection authors={authors} />
 	</main>
 	<FooterSection />
 </Layout>
