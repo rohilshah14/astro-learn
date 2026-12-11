@@ -12,11 +12,4 @@ export default defineCliConfig({
      */
     autoUpdates: true,
   },
-  vite: (config) => ({
-    ...config,
-    resolve: {
-      ...config.resolve,
-      tsconfigFilename: 'tsconfig.json',
-    } as typeof config.resolve,
-  }),
 })
