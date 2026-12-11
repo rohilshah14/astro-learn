@@ -17,6 +17,11 @@
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
     "astro": "^7.4.13",
-    "bootstrap": "^5.3.9"
+    "bootstrap": "^5.3.9",
+    "googleapis": "^191.0.0",
+    "mammoth": "^1.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
   }
 }
