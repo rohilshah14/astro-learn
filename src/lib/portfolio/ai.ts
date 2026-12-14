@@ -1,6 +1,5 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { z } from "zod";
-import { ALLOWED_CATEGORIES } from "./types";
 
 const apiKey = import.meta.env.GEMINI_API_KEY;
 const modelName = import.meta.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
@@ -23,7 +22,7 @@ export const PortfolioSchema = z.object({
     .array(
       z.object({
         title: z.string().min(1).max(100),
-        category: z.enum(ALLOWED_CATEGORIES),
+        category: z.string().min(1).max(100).nullable(),
         description: z.string().min(1).max(1200),
         image: z.string().nullable(),
         technologies: z.array(z.string().min(1).max(50)).max(20),
@@ -48,7 +47,7 @@ Return JSON matching this exact shape:
   "projects": [
     {
       "title": "string",
-      "category": "Web Development | Software Development | E-commerce Development | Dashboard Development | Mobile App Development | UI/UX Design | Other",
+      "category": "explicit category/type from the source, or null if not stated",
       "description": "string",
       "image": "exact filename from the supplied image list, or null",
       "technologies": ["string"],
@@ -59,7 +58,8 @@ Return JSON matching this exact shape:
 
 Rules:
 - Extract only projects supported by the source facts.
-- Do not invent clients, features, results, technologies, dates, URLs, or claims.
+- Do not invent clients, features, results, technologies, dates, URLs, categories, or claims.
+- Set category only when explicitly stated in the source (e.g. Category or Type); otherwise return null. Do not guess or infer a category.
 - Write a concise title and a clear professional description (1-3 sentences) based on the facts.
 - Include only technologies explicitly mentioned in the supplied content; remove duplicates.
 - Include liveUrl only when the source explicitly provides a public https:// URL; otherwise null.

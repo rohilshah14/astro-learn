@@ -13,6 +13,7 @@ import { deduplicateProjects, validatePortfolioResult } from "./validate";
 
 export type { PortfolioProject } from "./types";
 
+const PLACEHOLDER_IMAGE = "/banner-main.webp";
 const MAX_DOCUMENTS_PER_BUILD = 20;
 
 export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
@@ -88,7 +89,13 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
         }
       }
 
-      extractedProjects.push(...validated.projects);
+      extractedProjects.push(
+        ...validated.projects.map((project) => ({
+          ...project,
+          category: project.category?.trim() || "Uncategorized",
+          image: project.image ?? PLACEHOLDER_IMAGE,
+        })),
+      );
     } catch (error) {
       failedCount += 1;
       console.error(
@@ -106,8 +113,8 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
 
   const resolvedProjects = await Promise.all(
     uniqueProjects.map(async (project): Promise<PortfolioProject> => {
-      if (!project.image) {
-        return { ...project, image: null };
+      if (!project.image || project.image === PLACEHOLDER_IMAGE) {
+        return { ...project, image: PLACEHOLDER_IMAGE };
       }
 
       const embeddedUrl = embeddedImageMap.get(project.image);
@@ -117,7 +124,7 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
 
       const imageItem = imageByName.get(project.image);
       if (!imageItem) {
-        return { ...project, image: null };
+        return { ...project, image: PLACEHOLDER_IMAGE };
       }
 
       try {
@@ -131,7 +138,7 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
           `[portfolio] Failed downloading image "${imageItem.name}" (${imageItem.id}):`,
           error instanceof Error ? error.message : "Unknown error",
         );
-        return { ...project, image: null };
+        return { ...project, image: PLACEHOLDER_IMAGE };
       }
     }),
   );

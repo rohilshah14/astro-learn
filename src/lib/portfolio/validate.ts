@@ -41,6 +41,7 @@ export function validatePortfolioResult(
 
       return {
         ...project,
+        category: project.category?.trim() || "Uncategorized",
         image: safeImage,
         technologies: uniqueTechnologies,
         liveUrl: safeLiveUrl,
