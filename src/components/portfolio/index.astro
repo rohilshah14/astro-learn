@@ -1,5 +1,5 @@
 ---
-import { getPortfolioProjects } from "../../lib/googleDrive";
+import { getPortfolioProjects } from "../../lib/portfolio";
 const projects = await getPortfolioProjects();
 const featuredProjects = projects.slice(0, 2);
 const regularProjects = projects.slice(2);
@@ -41,7 +41,7 @@ const regularProjects = projects.slice(2);
                       <span>{project.technologies.join(", ")}</span>
                     </>
                   )}
-                  {project.liveUrl.startsWith("https://") && (
+                  {project.liveUrl && project.liveUrl.startsWith("https://") && (
                     <>
                       <span aria-hidden="true">|</span>
                       <a
@@ -86,7 +86,7 @@ const regularProjects = projects.slice(2);
                       <span>{project.technologies.join(", ")}</span>
                     </>
                   )}
-                  {project.liveUrl.startsWith("https://") && (
+                  {project.liveUrl && project.liveUrl.startsWith("https://") && (
                     <>
                       <span aria-hidden="true">|</span>
                       <a

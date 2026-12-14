@@ -24,3 +24,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+
+# generated portfolio images
+public/generated-portfolio/
