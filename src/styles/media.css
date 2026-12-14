@@ -227,6 +227,10 @@
   .tech-stack-panel.is-active .tech-stack-grid {
     padding: 20px 0 24px;
   }
+  .portfolio-featured-grid,
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 @media (max-width: 767px) {
   .blog-grid {
@@ -398,7 +402,7 @@
   .author-list-grid {
     grid-template-columns: 1fr;
   }
-   .blog-detail-header .h1 {
+  .blog-detail-header .h1 {
     font-size: 28px;
   }
   .blog-author-box-top {
@@ -416,5 +420,8 @@
     padding: 14px 20px;
     justify-content: flex-start;
   }
+  .portfolio-featured-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
 }
-
