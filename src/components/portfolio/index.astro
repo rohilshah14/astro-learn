@@ -1,0 +1,116 @@
+---
+import { getPortfolioProjects } from "../../lib/googleDrive";
+const projects = await getPortfolioProjects();
+const featuredProjects = projects.slice(0, 2);
+const regularProjects = projects.slice(2);
+---
+<main class="portfolio-page">
+  <section class="portfolio-section">
+    <div class="container">
+      <div class="portfolio-heading">
+        <span class="portfolio-label">MY WORK</span>
+        <h1 class="h2">Featured Portfolio</h1>
+        <p>
+          A selection of projects built with creativity,
+          modern technologies and attention to detail.
+        </p>
+      </div>
+
+      {featuredProjects.length > 0 && (
+        <div class="portfolio-featured-grid" data-aos="fade-up">
+          {featuredProjects.map((project) => (
+            <article class="portfolio-card">
+              {project.image && (
+                <div class="portfolio-image">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+
+              <div class="portfolio-content">
+                <h2 class="portfolio-card-title">{project.title}</h2>
+
+                <div class="portfolio-card-meta">
+                  <span class="portfolio-category">{project.category}</span>
+                  {project.technologies.length > 0 && (
+                    <>
+                      <span aria-hidden="true">|</span>
+                      <span>{project.technologies.join(", ")}</span>
+                    </>
+                  )}
+                  {project.liveUrl.startsWith("https://") && (
+                    <>
+                      <span aria-hidden="true">|</span>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="portfolio-link"
+                      >
+                        View Project →
+                      </a>
+                    </>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {regularProjects.length > 0 && (
+        <div class="portfolio-grid" data-aos="fade-up">
+          {regularProjects.map((project) => (
+            <article class="portfolio-card">
+              {project.image && (
+                <div class="portfolio-image">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+
+              <div class="portfolio-content">
+                <h2 class="portfolio-card-title">{project.title}</h2>
+
+                <div class="portfolio-card-meta">
+                  <span class="portfolio-category">{project.category}</span>
+                  {project.technologies.length > 0 && (
+                    <>
+                      <span aria-hidden="true">|</span>
+                      <span>{project.technologies.join(", ")}</span>
+                    </>
+                  )}
+                  {project.liveUrl.startsWith("https://") && (
+                    <>
+                      <span aria-hidden="true">|</span>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="portfolio-link"
+                      >
+                        View Project →
+                      </a>
+                    </>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {projects.length === 0 && (
+        <p class="portfolio-empty">
+          No portfolio projects found.
+        </p>
+      )}
+    </div>
+  </section>
+</main>
