@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const cacheDir = path.resolve(".astro/portfolio-cache");
-const PROMPT_VERSION = "portfolio-v4";
+const PROMPT_VERSION = "portfolio-v5";
 
 function cacheKey(
   fileId: string,

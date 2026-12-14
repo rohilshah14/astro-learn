@@ -150,6 +150,7 @@ const CONTENT_TYPE_TO_EXT: Record<string, string> = {
 function htmlToPlainText(html: string): string {
   return html
     .replace(/<img[^>]*src=["']([^"']+)["'][^>]*>/gi, "\n$1\n")
+    .replace(/<\/(td|th)>/gi, " | ")
     .replace(/<\/(p|h[1-6]|div|li|tr)>/gi, "\n")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<[^>]+>/g, "")
