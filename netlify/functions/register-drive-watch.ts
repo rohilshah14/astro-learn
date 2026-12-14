@@ -1,7 +1,6 @@
 import { google } from "googleapis";
 import { getStore } from "@netlify/blobs";
-import { timingSafeEqual } from "node:crypto";
-import type { Context } from "@netlify/functions";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 
 interface DriveWatchState {
   channelId: string;
@@ -9,12 +8,17 @@ interface DriveWatchState {
   expiration: string;
   startPageToken: string;
   createdAt: string;
+  knownFiles: Record<string, string>;
 }
 
-export default async function handler(
-  request: Request,
-  _context: Context,
-): Promise<Response> {
+function safeCompare(a: string, b: string): boolean {
+  const first = Buffer.from(a);
+  const second = Buffer.from(b);
+
+  return first.length === second.length && timingSafeEqual(first, second);
+}
+
+export default async function handler(request: Request): Promise<Response> {
   try {
     // 1. Allow POST requests only.
     if (request.method !== "POST") {
@@ -28,6 +32,7 @@ export default async function handler(
     const setupSecret = process.env.DRIVE_WATCH_SETUP_SECRET;
     const webhookToken = process.env.DRIVE_WEBHOOK_TOKEN;
     const siteUrl = process.env.SITE_URL;
+    const folderId = process.env.GOOGLE_DRIVE_FOLDER_ID;
     const serviceAccountEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
 
     const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(
@@ -41,6 +46,7 @@ export default async function handler(
       !setupSecret ||
       !webhookToken ||
       !siteUrl ||
+      !folderId ||
       !serviceAccountEmail ||
       !privateKey
     ) {
@@ -56,14 +62,7 @@ export default async function handler(
     // 3. Verify the setup secret.
     const suppliedSecret = request.headers.get("x-setup-secret") ?? "";
 
-    const expectedBuffer = Buffer.from(setupSecret);
-    const suppliedBuffer = Buffer.from(suppliedSecret);
-
-    const validSecret =
-      expectedBuffer.length === suppliedBuffer.length &&
-      timingSafeEqual(expectedBuffer, suppliedBuffer);
-
-    if (!validSecret) {
+    if (!safeCompare(setupSecret, suppliedSecret)) {
       return Response.json(
         { success: false, message: "Unauthorized." },
         { status: 401 },
@@ -95,16 +94,47 @@ export default async function handler(
       throw new Error("Google Drive did not return a start page token.");
     }
 
-    // 6. Prepare the public Netlify webhook URL.
+    // 6. Read the existing watch state.
+    const store = getStore("google-drive-watch");
+
+    const previousState = (await store.get("current", {
+      type: "json",
+    })) as DriveWatchState | null;
+
+    // 7. Collect the current portfolio folder inventory.
+    const knownFiles: Record<string, string> = {};
+
+    let inventoryPageToken: string | undefined;
+
+    do {
+      const inventory = await drive.files.list({
+        q: `'${folderId}' in parents and trashed = false`,
+        pageSize: 1000,
+        pageToken: inventoryPageToken,
+        spaces: "drive",
+        supportsAllDrives: true,
+        includeItemsFromAllDrives: true,
+        fields: "nextPageToken,files(id,modifiedTime)",
+      });
+
+      for (const file of inventory.data.files ?? []) {
+        if (file.id) {
+          knownFiles[file.id] = file.modifiedTime ?? "";
+        }
+      }
+
+      inventoryPageToken = inventory.data.nextPageToken ?? undefined;
+    } while (inventoryPageToken);
+
+    // 8. Prepare the public Netlify webhook URL.
     const webhookUrl = `${siteUrl.replace(/\/+$/, "")}/.netlify/functions/drive-webhook`;
 
-    // Google Drive changes channels can last up to 7 days.
-    // We request 6 days so renewal can happen before expiration.
+    // Request a six-day channel lifetime.
     const expiration = String(Date.now() + 6 * 24 * 60 * 60 * 1000);
 
-    const channelId = crypto.randomUUID();
+    const channelId = randomUUID();
 
-    // 7. Register the notification channel.
+    // 9. Register the Google Drive notification channel.
     const watchResponse = await drive.changes.watch({
       pageToken: startPageToken,
       supportsAllDrives: true,
@@ -125,24 +155,19 @@ export default async function handler(
       throw new Error("Google Drive did not return valid channel details.");
     }
 
-    // 8. Persist channel information across deployments.
-    const store = getStore("google-drive-watch");
-
-    const previousState = (await store.get("current", {
-      type: "json",
-    })) as DriveWatchState | null;
-
+    // 10. Save the new watch state in Netlify Blobs.
     const newState: DriveWatchState = {
       channelId: channel.id,
       resourceId: channel.resourceId,
       expiration: channel.expiration ?? expiration,
       startPageToken,
       createdAt: new Date().toISOString(),
+      knownFiles,
     };
 
     await store.setJSON("current", newState);
 
-    // 9. Stop the previous channel after the new one is saved.
+    // 11. Stop the previous notification channel.
     if (previousState?.channelId && previousState?.resourceId) {
       try {
         await drive.channels.stop({
@@ -159,12 +184,13 @@ export default async function handler(
       }
     }
 
-    // 10. Return registration status.
+    // 12. Return registration status.
     return Response.json({
       success: true,
       message: "Google Drive watch registered successfully.",
       channelId: channel.id,
       expiration: new Date(Number(newState.expiration)).toISOString(),
+      trackedFiles: Object.keys(knownFiles).length,
       webhookUrl,
     });
   } catch (error) {
