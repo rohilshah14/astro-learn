@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node -e \"const { spawnSync } = require('child_process'); const env = { ...process.env }; delete env.DEPLOY_ID; const r = spawnSync('npx', ['astro', 'build'], { stdio: 'inherit', env, shell: true }); process.exit(r.status ?? 1);\"",
     "preview": "astro preview",
     "astro": "astro"
   },
