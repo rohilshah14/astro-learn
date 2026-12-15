@@ -6,7 +6,10 @@ import { loadEnv } from "vite";
 const env = loadEnv(process.env.NODE_ENV || "production", process.cwd(), "");
 
 export default defineConfig({
+  output: "static",
+
   adapter: netlify(),
+
   integrations: [
     sanity({
       projectId: env.PUBLIC_SANITY_PROJECT_ID,
@@ -15,3 +18,4 @@ export default defineConfig({
     }),
   ],
 });
+  
