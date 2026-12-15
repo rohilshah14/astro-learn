@@ -1,6 +1,7 @@
 import { google } from "googleapis";
 import { getStore } from "@netlify/blobs";
 import { timingSafeEqual } from "node:crypto";
+import { refreshPortfolioCache } from "../../src/lib/portfolio";
 
 interface DriveWatchState {
   channelId: string;
@@ -81,7 +82,6 @@ export default async function handler(request: Request): Promise<Response> {
     // 5. Check required environment variables.
     const folderId = process.env.GOOGLE_DRIVE_FOLDER_ID;
     const serviceAccountEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-    const buildHookUrl = process.env.NETLIFY_BUILD_HOOK_URL;
 
     const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(
       /^["']|["']$/g,
@@ -90,7 +90,7 @@ export default async function handler(request: Request): Promise<Response> {
       .replace(/\\n/g, "\n")
       .trim();
 
-    if (!folderId || !serviceAccountEmail || !privateKey || !buildHookUrl) {
+    if (!folderId || !serviceAccountEmail || !privateKey) {
       throw new Error("Required environment variables are missing.");
     }
 
@@ -197,21 +197,21 @@ export default async function handler(request: Request): Promise<Response> {
       updatedFiles.length > 0 ||
       changedFolderFiles;
 
-    // 10. Trigger a new Netlify deployment if portfolio files changed.
+    // 10. Refresh Netlify Blobs cache if portfolio files changed (no rebuild needed).
     if (hasPortfolioChanges) {
-      const buildResponse = await fetch(buildHookUrl, {
-        method: "POST",
-      });
-
-      if (!buildResponse.ok) {
-        throw new Error(
-          `Netlify Build Hook failed with status ${buildResponse.status}`,
-        );
+      const imageStore = getStore("portfolio-images");
+      for (const fileId of [...deletedFiles, ...updatedFiles]) {
+        try {
+          await imageStore.delete(`drive:${fileId}`);
+        } catch {
+          // Ignore if image wasn't cached
+        }
       }
+
+      await refreshPortfolioCache();
     }
 
     // 11. Save the latest cursor and file inventory.
-    // Save only after the Build Hook accepts the request.
     await store.setJSON("current", {
       ...state,
       startPageToken: latestPageToken,
@@ -222,13 +222,13 @@ export default async function handler(request: Request): Promise<Response> {
       added: addedFiles.length,
       updated: updatedFiles.length,
       deleted: deletedFiles.length,
-      deploymentTriggered: hasPortfolioChanges,
+      cacheRefreshed: hasPortfolioChanges,
     });
 
     return Response.json({
       success: true,
       portfolioChanged: hasPortfolioChanges,
-      deploymentTriggered: hasPortfolioChanges,
+      cacheRefreshed: hasPortfolioChanges,
     });
   } catch (error) {
     console.error(

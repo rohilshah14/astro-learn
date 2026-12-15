@@ -1,5 +1,10 @@
 import { extractPortfolioWithGemini, type PortfolioAIResult } from "./ai";
-import { readCache, writeCache } from "./cache";
+import {
+  readCache,
+  readPublishedProjects,
+  writeCache,
+  writePublishedProjects,
+} from "./cache";
 import {
   isSupportedDocument,
   isSupportedImage,
@@ -15,7 +20,20 @@ export type { PortfolioProject } from "./types";
 const PLACEHOLDER_IMAGE = "/banner-main.webp";
 const MAX_DOCUMENTS_PER_BUILD = 20;
 
-export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
+export async function refreshPortfolioCache(): Promise<PortfolioProject[]> {
+  return getPortfolioProjects({ forceRefresh: true });
+}
+
+export async function getPortfolioProjects(options?: {
+  forceRefresh?: boolean;
+}): Promise<PortfolioProject[]> {
+  if (!options?.forceRefresh) {
+    const cachedProjects = await readPublishedProjects();
+    if (cachedProjects) {
+      return cachedProjects;
+    }
+  }
+
   const files = await listPortfolioFiles();
 
   const documents = files
@@ -57,7 +75,7 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
               cachedImageNames.add(project.image);
               embeddedImageMap.set(
                 project.image,
-                `/generated-portfolio/${project.image}`,
+                `/.netlify/functions/portfolio-image?embedded=${encodeURIComponent(project.image)}`,
               );
             }
           }
@@ -132,6 +150,8 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
       };
     }),
   );
+
+  await writePublishedProjects(resolvedProjects);
 
   return resolvedProjects;
 }

@@ -1,15 +1,21 @@
 import fs from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { getStore } from "@netlify/blobs";
 import { google } from "googleapis";
 import mammoth from "mammoth";
 import type { DriveFile } from "./types";
 
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
 
-const folderId = import.meta.env.GOOGLE_DRIVE_FOLDER_ID;
-const clientEmail = import.meta.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-const privateKey = import.meta.env.GOOGLE_PRIVATE_KEY
+const folderId =
+  process.env.GOOGLE_DRIVE_FOLDER_ID ?? import.meta.env.GOOGLE_DRIVE_FOLDER_ID;
+const clientEmail =
+  process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL ??
+  import.meta.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
+const privateKey = (
+  process.env.GOOGLE_PRIVATE_KEY ?? import.meta.env.GOOGLE_PRIVATE_KEY
+)
   ?.trim()
   .replace(/^["']|["']$/g, "")
   .replace(/\\n/g, "\n");
@@ -181,12 +187,35 @@ async function extractDocxWithEmbeddedImages(
 
         imageIndex += 1;
         const outputName = `${fileId}-embedded-${imageIndex}${ext}`;
-        await fs.mkdir(outputDir, { recursive: true });
-
         const imageBuffer = await image.read();
-        await fs.writeFile(path.join(outputDir, outputName), imageBuffer);
 
-        const publicUrl = `/generated-portfolio/${outputName}`;
+        let savedToBlob = false;
+        try {
+          const imageStore = getStore("portfolio-images");
+          const arrayBuffer = imageBuffer.buffer.slice(
+            imageBuffer.byteOffset,
+            imageBuffer.byteOffset + imageBuffer.byteLength,
+          ) as ArrayBuffer;
+          await imageStore.set(`embedded:${outputName}`, arrayBuffer, {
+            metadata: { contentType: image.contentType },
+          });
+          savedToBlob = true;
+        } catch {
+          // Fall back to local disk in dev environments without Netlify Blobs
+        }
+
+        if (!savedToBlob) {
+          try {
+            await fs.mkdir(outputDir, { recursive: true });
+            await fs.writeFile(path.join(outputDir, outputName), imageBuffer);
+          } catch {
+            // Ignore local filesystem errors in read-only serverless environments
+          }
+        }
+
+        const publicUrl = savedToBlob
+          ? `/.netlify/functions/portfolio-image?embedded=${encodeURIComponent(outputName)}`
+          : `/generated-portfolio/${outputName}`;
         embeddedImages.set(outputName, publicUrl);
 
         return { src: `[Embedded Image: ${outputName}]` };

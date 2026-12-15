@@ -1,8 +1,15 @@
 ---
+export const prerender = false;
+
 import Layout from "../../layouts/Layout.astro";
 import Portfolio from "../../components/portfolio/index.astro";
 import HeaderSection from '../../components/header/index.astro';
 import FooterSection from '../../components/footer/index.astro';
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "public, max-age=0, must-revalidate",
+);
 ---
 
 <Layout title="My Portfolio">
