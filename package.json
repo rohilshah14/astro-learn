@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/netlify": "^8.2.15",
     "@google/generative-ai": "^0.24.1",
     "@netlify/blobs": "^11.1.13",
     "@netlify/functions": "^7.0.0",

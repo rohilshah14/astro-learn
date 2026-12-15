@@ -1,7 +1,6 @@
 import { extractPortfolioWithGemini, type PortfolioAIResult } from "./ai";
 import { readCache, writeCache } from "./cache";
 import {
-  downloadPortfolioImage,
   isSupportedDocument,
   isSupportedImage,
   isWithinSizeLimit,
@@ -127,19 +126,10 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
         return { ...project, image: PLACEHOLDER_IMAGE };
       }
 
-      try {
-        const localPath = await downloadPortfolioImage(
-          imageItem.id,
-          imageItem.name,
-        );
-        return { ...project, image: localPath };
-      } catch (error) {
-        console.error(
-          `[portfolio] Failed downloading image "${imageItem.name}" (${imageItem.id}):`,
-          error instanceof Error ? error.message : "Unknown error",
-        );
-        return { ...project, image: PLACEHOLDER_IMAGE };
-      }
+      return {
+        ...project,
+        image: `/.netlify/functions/portfolio-image?id=${encodeURIComponent(imageItem.id)}`,
+      };
     }),
   );
 

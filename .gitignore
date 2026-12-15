@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # generated portfolio images
 public/generated-portfolio/
+
+# Local Netlify folder
+.netlify
